@@ -1,0 +1,17 @@
+{
+  "snapshot_utc": "2026-10-03T09:45:55.104367+00:00",
+  "components": {
+    "replica": {
+      "origin": "https://github.com/fanyuantaier/wechatauto-replica.git",
+      "commit": "ad8035d0673d6e51debf6102c1010d56b6be78ce",
+      "status": "M .gitignore\n?? MESSAGES_HANDOFF.md\n?? MOMENTS_HANDOFF.md\n?? message_panel/\n?? moments_panel/\n?? post_moments.py\n?? send_message.py\n?? start_message_panel.cmd\n?? start_moments_panel.cmd\n?? wechat_desktop_lock.py",
+      "license_file": "replica/LICENSE"
+    },
+    "upstream": {
+      "origin": "https://github.com/CcNicklause/pywechatcc.git",
+      "commit": "9f322dae0841efe073f4c779dc621734640c8343",
+      "status": "",
+      "license_file": "upstream/LICENSE"
+    }
+  }
+}

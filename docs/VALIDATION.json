@@ -1,0 +1,36 @@
+{
+  "tests": {
+    "moments_panel": 10,
+    "message_panel": 13,
+    "result": "passed on Windows Python; also passed with site-packages disabled"
+  },
+  "import_validation": {
+    "library_review_drafts": 18,
+    "saved_panel_drafts": 12,
+    "all_unplanned": true,
+    "library_exclude_tag": "不给看",
+    "saved_panel_overrides_preserved": [
+      {
+        "title": "[迁移审查·未排期] [待审核·排期预览] 写作小作文动态图数据描述",
+        "visibility": "exclude",
+        "targets": [
+          {
+            "type": "tag",
+            "name": "雅思老师"
+          }
+        ]
+      }
+    ]
+  },
+  "source_copy": {
+    "files": 279,
+    "changed_after_copy": [
+      "replica/start_moments_panel.cmd"
+    ],
+    "library_images": 24,
+    "hash_verified": true
+  },
+  "actual_wechat_sending_test": false,
+  "actual_linux_runtime_test": false,
+  "credential_pattern_scan": "no matches; runtime data excluded"
+}

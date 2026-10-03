@@ -1,0 +1,1400 @@
+{
+  "note": "原始复制时校验值；迁移包中的启动器有专门调整，见 UPLOAD_SCOPE.md。",
+  "files": [
+    {
+      "path": "replica/.gitignore",
+      "bytes": 404,
+      "sha256": "77ac4bcbc01891ed7a9b65ac59100d396bae8346f6ffa3270846d12c6d58ed92"
+    },
+    {
+      "path": "replica/AGENTS.md",
+      "bytes": 3754,
+      "sha256": "3b0d7af8cc1ce3ad05fbc633b084a9b18c674f90b9c9fc7583c8fdfa9380e9df"
+    },
+    {
+      "path": "replica/demo_original_image.py",
+      "bytes": 3208,
+      "sha256": "b2d4c578471df269714f46a5a41ffafcd0b6465d156dff70f0623c4b1242e6c2"
+    },
+    {
+      "path": "replica/docs/demo_db_files.gif",
+      "bytes": 546546,
+      "sha256": "06fab5d4e55bf4b4da5b31188f3f6902206cbd806b58a5e585f5665bfa537801"
+    },
+    {
+      "path": "replica/docs/技术文档.md",
+      "bytes": 29122,
+      "sha256": "0914c566b446510b7490d19133c2a33ab36186be7d26c9eef07056f31ad08b62"
+    },
+    {
+      "path": "replica/GUIDE.md",
+      "bytes": 28462,
+      "sha256": "97149fd07c03257849c156bc132ee028f5cb048f76f2f375fa089ffad5f2d7d2"
+    },
+    {
+      "path": "replica/LICENSE",
+      "bytes": 11558,
+      "sha256": "1eb85fc97224598dad1852b5d6483bbcf0aa8608790dcc657a5a2a761ae9c8c6"
+    },
+    {
+      "path": "replica/message_panel/.gitignore",
+      "bytes": 19,
+      "sha256": "a5e5bf8df2c5c962c7285b723d564a158aca0e77cdcd410207aec796258982da"
+    },
+    {
+      "path": "replica/message_panel/__init__.py",
+      "bytes": 37,
+      "sha256": "f736558e4914503a008eb630f0f8f513bbd04d061bbe597ed1407358bf1bfcdc"
+    },
+    {
+      "path": "replica/message_panel/CUSTOMER_SERVICE_PLAN.md",
+      "bytes": 4840,
+      "sha256": "a6ffd2ba281715fa7d6bf9077388aa23144b1958a55bf52e83c87e512fb8cafd"
+    },
+    {
+      "path": "replica/message_panel/driver.py",
+      "bytes": 5225,
+      "sha256": "535759d8840bb3b36f4f1a6a759f8211ce5f1ae97f767ba73b8257bce73280d6"
+    },
+    {
+      "path": "replica/message_panel/MODEL_BRIDGE_CONTRACT.md",
+      "bytes": 3814,
+      "sha256": "7add7d5c2fad4848f98315670656136d69ada944b45ec1aea842f014efa7f4c6"
+    },
+    {
+      "path": "replica/message_panel/README.md",
+      "bytes": 2879,
+      "sha256": "8fdcbf3df4cc7917782814563731a22ce4816f3030806c1c18218b7def53f3a0"
+    },
+    {
+      "path": "replica/message_panel/server.py",
+      "bytes": 8238,
+      "sha256": "86b677e29adec3bdfd892e84f8225b42e787e320b8ccb5bbfc912ca7fde7b3bd"
+    },
+    {
+      "path": "replica/message_panel/static/app.css",
+      "bytes": 15764,
+      "sha256": "fd60e4dfc156f3ca78e7c0345a80ffc99d785cbce4142bcfa0ddfd3aa0707267"
+    },
+    {
+      "path": "replica/message_panel/static/app.js",
+      "bytes": 7407,
+      "sha256": "f5bd00fe29f5cac3d6908f28e6c410f166389c13bef5bddb65b3b7ecb4238b1d"
+    },
+    {
+      "path": "replica/message_panel/static/index.html",
+      "bytes": 4462,
+      "sha256": "cb6e35a6828ab89b7619a9890e7fa0e0e51647ec693d609f9109f475dadc401f"
+    },
+    {
+      "path": "replica/message_panel/store.py",
+      "bytes": 5910,
+      "sha256": "88798935f9931599a5955da687858bbc4a66139cfb6c554399dbaba7ea240b85"
+    },
+    {
+      "path": "replica/message_panel/tests/test_messages.py",
+      "bytes": 4959,
+      "sha256": "157956040c6e78e0bf6ad93058cf3e03652723bc5ea31b324e20792adee76090"
+    },
+    {
+      "path": "replica/MESSAGES_HANDOFF.md",
+      "bytes": 3198,
+      "sha256": "9b8af418a2a15dd7f4f5afb6ae6e20d797008e245a4f140af0b70815862755f2"
+    },
+    {
+      "path": "replica/MOMENTS_HANDOFF.md",
+      "bytes": 5558,
+      "sha256": "cc37326e222281e6994d0f0a76c1ecb9af269e8972fbd98dfef7925bf6c0cd9d"
+    },
+    {
+      "path": "replica/moments_panel/.gitignore",
+      "bytes": 6,
+      "sha256": "c5049c183f87267ff36ee98b52517e1f78670639f3a060baa89d4093a555f59b"
+    },
+    {
+      "path": "replica/moments_panel/__init__.py",
+      "bytes": 43,
+      "sha256": "23ecc812a567f57d2b1cbbb7b1af6f3e4af11592ecfa31c0df6f55e17e6955d4"
+    },
+    {
+      "path": "replica/moments_panel/AI_IMPORT_FORMAT.md",
+      "bytes": 1808,
+      "sha256": "26dd5d458e23a23b2da5fb6a178ad2387a3572b2c045e2ff0d5f3d3da4e4fc84"
+    },
+    {
+      "path": "replica/moments_panel/example-image.png",
+      "bytes": 4300,
+      "sha256": "d2640e700479f6f09e5054c9422cf137f8a8d65976babaa725f34511bfb242b5"
+    },
+    {
+      "path": "replica/moments_panel/example-import.json",
+      "bytes": 405,
+      "sha256": "63adcb3b38374b839b917abd370a3a0496276d6f674320af96b2df340b05d4fc"
+    },
+    {
+      "path": "replica/moments_panel/formats.py",
+      "bytes": 5756,
+      "sha256": "058b68eb9711d50584f7c5bb28805a5260af4f18ca5bd180dc266d2ff4d6b656"
+    },
+    {
+      "path": "replica/moments_panel/README.md",
+      "bytes": 5467,
+      "sha256": "3fc2c09e9be90a53a7ef80e6e0715fd4fe449f67194584f0d2f2b62b4053d7a5"
+    },
+    {
+      "path": "replica/moments_panel/server.py",
+      "bytes": 14330,
+      "sha256": "490291e6800e13447f2e112851e1064df0a022b3b7052f5b7d6a342b2e537169"
+    },
+    {
+      "path": "replica/moments_panel/static/app.css",
+      "bytes": 15316,
+      "sha256": "ceb65ae861a41811d51cdfb381946e41d6f49a43f42dc74daf2fdbcb89dca80f"
+    },
+    {
+      "path": "replica/moments_panel/static/app.js",
+      "bytes": 21207,
+      "sha256": "c9f6edd841f33113aed311ac4276adb19772112b4537a9cbb2a2174ca571ab8e"
+    },
+    {
+      "path": "replica/moments_panel/static/index.html",
+      "bytes": 5036,
+      "sha256": "b79b3609bf3c13550363335c5c189aa64cc1b81899d4e57641f01dc3bc120a2d"
+    },
+    {
+      "path": "replica/moments_panel/store.py",
+      "bytes": 15026,
+      "sha256": "248a3e7f68da6868a156a27adc77ff03ababbe805962d8f534101b3bbfe32de0"
+    },
+    {
+      "path": "replica/moments_panel/tests/test_bulk_queue.py",
+      "bytes": 2139,
+      "sha256": "2e64b0e12db7a293108662e882afaeec1713561b144ad432fd66c2409d6dc980"
+    },
+    {
+      "path": "replica/moments_panel/tests/test_immediate.py",
+      "bytes": 4295,
+      "sha256": "0a91e5fce1b8916695cbf32471af7502854e900a7f8fbad09ee4fcc3680c17c7"
+    },
+    {
+      "path": "replica/moments_panel/tests/test_remote_access.py",
+      "bytes": 2707,
+      "sha256": "9dcd7998ae6f5a07f14ebc65163f950e98cbefcacdf6d10f4c41750379fc092d"
+    },
+    {
+      "path": "replica/post_moments.py",
+      "bytes": 19182,
+      "sha256": "7366d9e87d605a59b317c5d60cdb8a8e363239362fa79adfb805a5987748ce07"
+    },
+    {
+      "path": "replica/pyproject.toml",
+      "bytes": 2076,
+      "sha256": "5900476196ee3c75f00dfa4504c5029d6bb70bb6a861694c9cb1232850bae387"
+    },
+    {
+      "path": "replica/README.md",
+      "bytes": 54686,
+      "sha256": "30488bcce3bf34ccb6512ae3603edcd26ab34679e0668aca4a3e01434074500c"
+    },
+    {
+      "path": "replica/README.zh-CN.md",
+      "bytes": 72607,
+      "sha256": "3f02d63fc277a732909756bfba1fff76d5e857426ecc615bb7c04ec19265d43f"
+    },
+    {
+      "path": "replica/README_pypi.md",
+      "bytes": 119716,
+      "sha256": "a8ec24a8eaa2fc459a62908bb172ca24f3ca89524dc123a04d47420cac6d236c"
+    },
+    {
+      "path": "replica/send_message.py",
+      "bytes": 1043,
+      "sha256": "28eb1f6d5141043492226e4ca75e4f299e374b917bf0743c8d84c897cbdf0310"
+    },
+    {
+      "path": "replica/start_message_panel.cmd",
+      "bytes": 107,
+      "sha256": "0877000a031cbed4310bd290f6cef06646a5256da9b210b4175f04b33fe12b5f"
+    },
+    {
+      "path": "replica/start_moments_panel.cmd",
+      "bytes": 161,
+      "sha256": "b75ddf3d2752a8426a6edc561c607764d9e3eb711a3ce8b0696d90c7a8c32c97"
+    },
+    {
+      "path": "replica/tools/selftest.py",
+      "bytes": 33298,
+      "sha256": "ad643a23597fc21cea5eecc2eab5ce9bc6e2660a35a41b8d7782334ebf35b9bb"
+    },
+    {
+      "path": "replica/wechat_desktop_lock.py",
+      "bytes": 757,
+      "sha256": "0b18755a8fd98d96b7a8e3685dc13133df9234812bca0b510d83db0a42d364ef"
+    },
+    {
+      "path": "replica/wechatauto/__init__.py",
+      "bytes": 2433,
+      "sha256": "415cb12f72c2b0c3f34cc39c0e64bbd24566810d673ad4c7b322a7bf22e7ab9a"
+    },
+    {
+      "path": "replica/wechatauto/__main__.py",
+      "bytes": 386,
+      "sha256": "8a58bb647ce93797cf33eb44b57f66e93b7e41d2e308dc336aaed7579e396f62"
+    },
+    {
+      "path": "replica/wechatauto/assets/__init__.py",
+      "bytes": 82,
+      "sha256": "4360f00b3b36f936511191ef615c749a06b320ae9e4f980be179ad02db61757e"
+    },
+    {
+      "path": "replica/wechatauto/assets/moments_more_dark.png",
+      "bytes": 384,
+      "sha256": "b7e8d743fc50b188f7d06177a1bd0cd8ea02897fa3fcb5df884da3e0996c0bb5"
+    },
+    {
+      "path": "replica/wechatauto/assets/moments_more_light.png",
+      "bytes": 340,
+      "sha256": "41fbefcc17be937bb3126616ab080e7fc626e13ea07cf72b5d636acc6ed6bc96"
+    },
+    {
+      "path": "replica/wechatauto/assets/moments_send.png",
+      "bytes": 1923,
+      "sha256": "234e3c0f5cecb6327a031636131747838cdd9c5c637dbc0e4a9ee9c421df7bb1"
+    },
+    {
+      "path": "replica/wechatauto/db.py",
+      "bytes": 128902,
+      "sha256": "3ac3d38a28208709da1a96dec18934fe4b6c3d64c095cbcc504a7f44ea0d765a"
+    },
+    {
+      "path": "replica/wechatauto/demo.py",
+      "bytes": 2080,
+      "sha256": "4f7b6745735eb7dc07e8fd963749a2180d9b235545cf267a2b5b514050111106"
+    },
+    {
+      "path": "replica/wechatauto/demo_db.py",
+      "bytes": 2952,
+      "sha256": "e1c5f4f61278122332af1a7dbf8b352b34c84b5ff94081f3110c369714570d1b"
+    },
+    {
+      "path": "replica/wechatauto/demo_emoji_capture.py",
+      "bytes": 3441,
+      "sha256": "369c42dd1dc8332341918010b876c2785d8450b0d42fa44b37a0290371c4ead4"
+    },
+    {
+      "path": "replica/wechatauto/demo_forward.py",
+      "bytes": 18415,
+      "sha256": "9a20eeec908175bd040bcdd2d5053195cb588d804a248c316afe643a2b6278e4"
+    },
+    {
+      "path": "replica/wechatauto/demo_forward_voice.py",
+      "bytes": 2756,
+      "sha256": "2483811abe34d6cf8d5dd4ea26bc03fa1e591d1250ddf83bd7276a649c218e73"
+    },
+    {
+      "path": "replica/wechatauto/demo_group_messages.py",
+      "bytes": 15480,
+      "sha256": "3a4fec81bda202ccc474f35a4f2a20838844b4495978e6b07c6fda1550083974"
+    },
+    {
+      "path": "replica/wechatauto/demo_guia.py",
+      "bytes": 2611,
+      "sha256": "45ab55283ec81d7efda91c7c1a254daab7639fe7d78bd660f3d681016cae9b15"
+    },
+    {
+      "path": "replica/wechatauto/demo_listen.py",
+      "bytes": 4583,
+      "sha256": "7daed30b27136e59db423096878920dd9ef081c2ca9efcd25a6e7d59855faa9a"
+    },
+    {
+      "path": "replica/wechatauto/demo_media.py",
+      "bytes": 10997,
+      "sha256": "bdabfcbc352ae230a03625e89cc2ea7acfc8f99135857270da200d0f5f509b6c"
+    },
+    {
+      "path": "replica/wechatauto/demo_moment_cells.py",
+      "bytes": 5365,
+      "sha256": "f889a1449ed354001a79cf8630758ecebb5b9b3e0c509d8d15fac0a8b1314c8f"
+    },
+    {
+      "path": "replica/wechatauto/demo_moment_comment.py",
+      "bytes": 2094,
+      "sha256": "edb1018c97f4222d5513a014884f6dc90afdc9ec7a4fe2216f0972bac6c44d73"
+    },
+    {
+      "path": "replica/wechatauto/demo_moment_comments.py",
+      "bytes": 2589,
+      "sha256": "6b017d7908c2cf5d9e3f8cb107fffa73032e31128ee666b581699d68a3bd3757"
+    },
+    {
+      "path": "replica/wechatauto/demo_moment_dump.py",
+      "bytes": 2396,
+      "sha256": "7b592c0c9fd363135558b77f32d86a25178728fab084a81233c1e3ae1b29831f"
+    },
+    {
+      "path": "replica/wechatauto/demo_moment_find.py",
+      "bytes": 3017,
+      "sha256": "d29ceacd06b44a71003f80edd9732a8bfb99bbe815dcf1b39dfaf135542f76b0"
+    },
+    {
+      "path": "replica/wechatauto/demo_moment_like.py",
+      "bytes": 1741,
+      "sha256": "e39b5cd5017c46ac97e841bd4932e06122df0002f6dd7a320a2ee434278ffec8"
+    },
+    {
+      "path": "replica/wechatauto/demo_moment_more.py",
+      "bytes": 2236,
+      "sha256": "b34d03d727df502c760ca8a9c850460036203b52c4f316fde04ebed831b825a4"
+    },
+    {
+      "path": "replica/wechatauto/demo_moment_observe.py",
+      "bytes": 2722,
+      "sha256": "68d6a988580e9296c0d63e937336d06ba93dd621fdedd1f4e2922f556fe9e220"
+    },
+    {
+      "path": "replica/wechatauto/demo_moment_reply.py",
+      "bytes": 2619,
+      "sha256": "2fa1a928c2e2f7176d833ae023398212faed52bcfc54e6308e3870cacc169a9f"
+    },
+    {
+      "path": "replica/wechatauto/demo_moments_download.py",
+      "bytes": 4939,
+      "sha256": "d719826789e0529e339fdcbe93758f8cc06c0dcfec2e2ab5a4d20c566998c060"
+    },
+    {
+      "path": "replica/wechatauto/demo_moments_interact.py",
+      "bytes": 3807,
+      "sha256": "c54703150c7b3f7e27962628de9472833ff7dfb347eab4ef65e791bb8be5c408"
+    },
+    {
+      "path": "replica/wechatauto/demo_quote.py",
+      "bytes": 1935,
+      "sha256": "b02546d9d26bba7e2e5551d52d570be8e3cfc1004b331892cc261d58fd08a298"
+    },
+    {
+      "path": "replica/wechatauto/demo_recall.py",
+      "bytes": 2504,
+      "sha256": "20e60eb3ed6ba177ec1d04916d0caca6b26a76d9514fd04ca1eed341a20033ec"
+    },
+    {
+      "path": "replica/wechatauto/demo_reply_at.py",
+      "bytes": 2488,
+      "sha256": "c460063d7bde5ffc41960350ebdcb7464f80da40844a378d9eb9259afe84f0b6"
+    },
+    {
+      "path": "replica/wechatauto/demo_robust.py",
+      "bytes": 6346,
+      "sha256": "555c40a627e84bfc695b55cdeb374524d8725a7ea5dcb79ca31d91d14908472d"
+    },
+    {
+      "path": "replica/wechatauto/demo_send.py",
+      "bytes": 8563,
+      "sha256": "8f730761ce89370b060da568796fcea254527c00d3e8760c344f70e3c29c0181"
+    },
+    {
+      "path": "replica/wechatauto/demo_v109.py",
+      "bytes": 6562,
+      "sha256": "d3ea2de0bb963a687a90bfc022afb306265c0c12cf73cf1952eb46fb7a01eb47"
+    },
+    {
+      "path": "replica/wechatauto/diagnose_keys.py",
+      "bytes": 13009,
+      "sha256": "f3ead95297bd0ff2917d52de2df58c2d03d2d2cef44813366ee1c79ba9fe232e"
+    },
+    {
+      "path": "replica/wechatauto/exceptions.py",
+      "bytes": 1767,
+      "sha256": "287206387f5ddc5e2ea4363129cf21590dfbff12db3cfc360e7c148fdc5d4fb6"
+    },
+    {
+      "path": "replica/wechatauto/guia.py",
+      "bytes": 114288,
+      "sha256": "a571cf2148df949c111457d0b794a11c99aa1b74bdd4cd140973b851d442df9e"
+    },
+    {
+      "path": "replica/wechatauto/languages.py",
+      "bytes": 15987,
+      "sha256": "1db86079d753914e29c32d3bf347ec9559397d5f8b78d28c2593247493b0ef32"
+    },
+    {
+      "path": "replica/wechatauto/logger.py",
+      "bytes": 4732,
+      "sha256": "9eca86a2e3b7a7c5967aa71389b1f552866f0b1276e8f1c6487e3fe001b3ba90"
+    },
+    {
+      "path": "replica/wechatauto/media.py",
+      "bytes": 40098,
+      "sha256": "9fc5aa59c00e2120a78b615ccffb42519cbc68d886d8743ec0528a0be7797cd4"
+    },
+    {
+      "path": "replica/wechatauto/moment.py",
+      "bytes": 163643,
+      "sha256": "871197b4b55446f2e9a30c660fed30dd1da684992288064fe668c05824eae5d7"
+    },
+    {
+      "path": "replica/wechatauto/moment_observer.py",
+      "bytes": 10885,
+      "sha256": "929f76782b5f05819a962c33c71ca4485e27a0f3bfa3e6690449fca853057652"
+    },
+    {
+      "path": "replica/wechatauto/msgs/__init__.py",
+      "bytes": 1896,
+      "sha256": "a80f3a1be69fd3adb1c0b689a175535c16b25b6cd75125a214aa25342c3219fa"
+    },
+    {
+      "path": "replica/wechatauto/msgs/base.py",
+      "bytes": 9352,
+      "sha256": "49cd207de66e3d2a5c6d6e47104474ed4e8a7e55e8dcf35d3abe2dcd767eb72c"
+    },
+    {
+      "path": "replica/wechatauto/msgs/friend.py",
+      "bytes": 3193,
+      "sha256": "d1846f4c077fb3f530a248b213297c0b47ac91c8a566ed937a89f4e0d29dc640"
+    },
+    {
+      "path": "replica/wechatauto/msgs/mattr.py",
+      "bytes": 1883,
+      "sha256": "3c85617e013bd116157fdeece26f8124626db7d7ee2b9bc1f5c7ee049e43ed30"
+    },
+    {
+      "path": "replica/wechatauto/msgs/msg.py",
+      "bytes": 4138,
+      "sha256": "aa495bd7812514b6edbafe8a972f2c8c126bb85baa4d8f62aa64d205829133c0"
+    },
+    {
+      "path": "replica/wechatauto/msgs/mtype.py",
+      "bytes": 44660,
+      "sha256": "f54e052e8ca31a9aaccdbc0aad007ca8a3f2b6998e465d1b1c45312052dc7c86"
+    },
+    {
+      "path": "replica/wechatauto/msgs/self.py",
+      "bytes": 3149,
+      "sha256": "fb02ef3755d58bc3b0bb309495ed932dee14f12453f5bc6d26bff7bfb57fcba5"
+    },
+    {
+      "path": "replica/wechatauto/param.py",
+      "bytes": 2208,
+      "sha256": "5cee864bbe0465339e80ecc681a1cf46f88ce86dd634ce23832cc0ca4d14f683"
+    },
+    {
+      "path": "replica/wechatauto/py.typed",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "replica/wechatauto/recall.py",
+      "bytes": 16946,
+      "sha256": "d9851a9a603cac9cfc522788624309cb1973704ac70025290327d90fb69d1841"
+    },
+    {
+      "path": "replica/wechatauto/rhythm.py",
+      "bytes": 13895,
+      "sha256": "59b3c51ec4f27660f041f18ed1592b07f9157d3608067664155a723abbf62dda"
+    },
+    {
+      "path": "replica/wechatauto/sender.py",
+      "bytes": 7392,
+      "sha256": "e9a75fdb318f1ee015099902b088d20b978baa2c2203c39f29d82d4e34097486"
+    },
+    {
+      "path": "replica/wechatauto/ui/__init__.py",
+      "bytes": 697,
+      "sha256": "9ffab14e1e12f268c6c38228feb313de8e773c7febbc3c8e6aef1ad1b2d5d76d"
+    },
+    {
+      "path": "replica/wechatauto/ui/base.py",
+      "bytes": 1592,
+      "sha256": "79b86758d8313acec8b664633294ba011776eb8ba0a95ff77ab521fe3b566735"
+    },
+    {
+      "path": "replica/wechatauto/ui/chatbox.py",
+      "bytes": 14688,
+      "sha256": "fd70e47057b2e0e753898ef869b1d71869e627bf188ab4707b8224a6fc569d50"
+    },
+    {
+      "path": "replica/wechatauto/ui/component.py",
+      "bytes": 10460,
+      "sha256": "2b6a91428ef7f0844bf3da0bb76d5c106b4ca9b509502d7e184bb421512cafdf"
+    },
+    {
+      "path": "replica/wechatauto/ui/main.py",
+      "bytes": 9222,
+      "sha256": "301555e555a7cb0fb1ddad8e66dca008ec3ea208298b668053fff74084323aaf"
+    },
+    {
+      "path": "replica/wechatauto/ui/navigationbox.py",
+      "bytes": 2209,
+      "sha256": "7760938f09490aee5355405da2e8095f3c55d57ee54380cff157411c2bc17090"
+    },
+    {
+      "path": "replica/wechatauto/ui/sessionbox.py",
+      "bytes": 8487,
+      "sha256": "272bc72b98e8ef0a46a3bace292040e005c2f3ed82a757b20e087cd7a5ac4647"
+    },
+    {
+      "path": "replica/wechatauto/uia/__init__.py",
+      "bytes": 13156,
+      "sha256": "361de9b13f32104ddfb7bd4ae7a1eeb274dd801bbe49a18cae47337292763cac"
+    },
+    {
+      "path": "replica/wechatauto/uia_driver.py",
+      "bytes": 80050,
+      "sha256": "6af71a399240ddf578bf5eb866c5567774a247c6ea2faf0680c2a8c108c25597"
+    },
+    {
+      "path": "replica/wechatauto/utils/__init__.py",
+      "bytes": 707,
+      "sha256": "0771577aae2ee93b893352874057fee3cf606f908b7d9ee2752b5e5b874448e0"
+    },
+    {
+      "path": "replica/wechatauto/utils/lock.py",
+      "bytes": 3901,
+      "sha256": "77fa821bfed074439426ef4b3e750603b7ad8ae7f7d6dff408a137bca654027e"
+    },
+    {
+      "path": "replica/wechatauto/utils/tools.py",
+      "bytes": 11509,
+      "sha256": "0a715e6b201c37d8ee50ca101b1d1ce2aefc14dd79b55a4b3bd958f1d6fe532e"
+    },
+    {
+      "path": "replica/wechatauto/utils/win32.py",
+      "bytes": 12367,
+      "sha256": "30ac403431d0e9c42a002cfb4a5035fd8f1a08d11188342febb3b13500c942a5"
+    },
+    {
+      "path": "replica/wechatauto/wx.py",
+      "bytes": 39079,
+      "sha256": "7145e79fb5aa253e4dfe573de678b43350adb36c1697db10ab30cc94936e627e"
+    },
+    {
+      "path": "upstream/.gitignore",
+      "bytes": 43,
+      "sha256": "4c76ff07ed4163e420d1da8d46647852d4bb09b8fd0fc12c5141fb927286056b"
+    },
+    {
+      "path": "upstream/features_list.md",
+      "bytes": 942,
+      "sha256": "b7d53dbb9e85d77e8ef78e35e7593c02fe37bc20fe1a020da793347c8322a7af"
+    },
+    {
+      "path": "upstream/inspect/inspect_x64.exe",
+      "bytes": 306640,
+      "sha256": "a6da7f582c4df5c41bfa4d6477a7a975016eb3a27e6a55cd27b439c25925d502"
+    },
+    {
+      "path": "upstream/inspect/inspect_x86.exe",
+      "bytes": 245216,
+      "sha256": "222ccb9aeab2fa32813bb86dd6445d2a8615f143069589dcf33f75aa499c8be5"
+    },
+    {
+      "path": "upstream/LICENSE",
+      "bytes": 27923,
+      "sha256": "2e85d536d30f24ffdfe7ae2668420e355442677fd15aaa004f220febaa563a13"
+    },
+    {
+      "path": "upstream/Mcp/pyproject.toml",
+      "bytes": 917,
+      "sha256": "2b1955e0dbd488457eaeb5ad68190a65e359d7d2a80b9516ca21005d1e54a35b"
+    },
+    {
+      "path": "upstream/Mcp/pyweixin_rpa/mcp_server/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "upstream/Mcp/pyweixin_rpa/mcp_server/server.py",
+      "bytes": 209,
+      "sha256": "1399d44028ff451ce5a86e825ab7c451fc3aeeab6d78c2d85d57cae831dc90ef"
+    },
+    {
+      "path": "upstream/Mcp/pyweixin_rpa/mcp_server/tools/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "upstream/Mcp/pyweixin_rpa/mcp_server/tools/autoreply.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "upstream/Mcp/pyweixin_rpa/mcp_server/tools/contacts.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "upstream/Mcp/pyweixin_rpa/mcp_server/tools/messaging.py",
+      "bytes": 3870,
+      "sha256": "6c23993027c0613a58051424b646f5c50ba9c19549c044ca17e4e5fd77bce817"
+    },
+    {
+      "path": "upstream/Mcp/pyweixin_rpa/mcp_server/tools/moments.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "upstream/Mcp/pyweixin_rpa/mcp_server/tools/monitor.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "upstream/Mcp/pyweixin_rpa/mcp_server/tools/navigator.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "upstream/Mcp/pyweixin_rpa/pyweixin/__init__.py",
+      "bytes": 2123,
+      "sha256": "1df0b81b55dbadb8f3ff0fbac0651e75ef35b4498dba6ae1f022d5e02522cc67"
+    },
+    {
+      "path": "upstream/Mcp/pyweixin_rpa/pyweixin/Config.py",
+      "bytes": 8501,
+      "sha256": "8959354f3ff6a37c954686ddedcb0d448089d88b91939cb689ed9efdaa6c160e"
+    },
+    {
+      "path": "upstream/Mcp/pyweixin_rpa/pyweixin/Errors.py",
+      "bytes": 1943,
+      "sha256": "72bbdaa8f6115fbdb2a0a1d79a77a4cf0a2b64569fca53477057af093c477161"
+    },
+    {
+      "path": "upstream/Mcp/pyweixin_rpa/pyweixin/Uielements.py",
+      "bytes": 108831,
+      "sha256": "2c3cba92645b5033408a100f5266991551f2a6d785b61cd95516c5fba1a96bea"
+    },
+    {
+      "path": "upstream/Mcp/pyweixin_rpa/pyweixin/utils.py",
+      "bytes": 43863,
+      "sha256": "cc6744af4fac2fbd791d6ab0c05a59d3ebc3f2f4e232b3d55212b0f81ad4259a"
+    },
+    {
+      "path": "upstream/Mcp/pyweixin_rpa/pyweixin/Warnings.py",
+      "bytes": 434,
+      "sha256": "2d260bb26132c11d4e6916a5806c3e0f3ec34c2a159fd8ee765fb87570fc98a2"
+    },
+    {
+      "path": "upstream/Mcp/pyweixin_rpa/pyweixin/WeChatAuto.py",
+      "bytes": 237180,
+      "sha256": "499b6fe3152e7f50227f8464f68c41103b2de169b6a4f17dac6c1e437da10521"
+    },
+    {
+      "path": "upstream/Mcp/pyweixin_rpa/pyweixin/WeChatTools.py",
+      "bytes": 81262,
+      "sha256": "6982e077300bc5262c4170fdcc399ad3f3c736418fcac66aec899aee79cc051f"
+    },
+    {
+      "path": "upstream/Mcp/pyweixin_rpa/pyweixin/WinSettings.py",
+      "bytes": 10833,
+      "sha256": "b5de1011ad411046341c8e4c958537e5d4c0a4b67826140bb6e2bbbe573ee87c"
+    },
+    {
+      "path": "upstream/pics/auto_reply_to_group.png",
+      "bytes": 132295,
+      "sha256": "be408e6190f42cf5310d91d1665cc1b606fdd237118fa9dc470e5c3f6d0dbef4"
+    },
+    {
+      "path": "upstream/pics/check_new_message.gif",
+      "bytes": 1430743,
+      "sha256": "72370dc3d29324dd2ada742e0826d09cf0e8ee092a337e485fa155f140311355"
+    },
+    {
+      "path": "upstream/pics/claude导入自定义skill.png",
+      "bytes": 188506,
+      "sha256": "f490fbe5f2df676a2f710bf554900bb42b9c5ed6dd6ea615f34ee03ac7f2c039"
+    },
+    {
+      "path": "upstream/pics/claude接入pyweixin-rpa.png",
+      "bytes": 195065,
+      "sha256": "4b0fffc5155515e4a3b5deacdcf0b15a0b293aeea5796b1c4f95972ead5864f9"
+    },
+    {
+      "path": "upstream/pics/claude选择skill.png",
+      "bytes": 17848,
+      "sha256": "a2d2a496c44a38eca6dd1405dc853ec8efc17587c740c5a4a1e46b6e7146df1a"
+    },
+    {
+      "path": "upstream/pics/decorator.png",
+      "bytes": 157925,
+      "sha256": "0a18f8b2c7987244d0a1c31088e0343539f2deccd835c25c90a3b00c38b4d7d6"
+    },
+    {
+      "path": "upstream/pics/dump_moments.png",
+      "bytes": 591281,
+      "sha256": "3dbcd74936128ad397ef47164c3ecc9b4a06312f71ac409df81efefd8e271e55"
+    },
+    {
+      "path": "upstream/pics/listen_on_chat多线程.png",
+      "bytes": 121425,
+      "sha256": "981a0c9ef10c38c3cf28ff4067dbce29dfb72e4d893c86aa1b13091b6d41dec9"
+    },
+    {
+      "path": "upstream/pics/moments_images.png",
+      "bytes": 488022,
+      "sha256": "c2eddd22334bf9d7228e7cde9af37a8069cf75c7b3a50de95ff9c3c46112dce1"
+    },
+    {
+      "path": "upstream/pics/openclaw测试案例.png",
+      "bytes": 64507,
+      "sha256": "63156dc9ffae02c76ee50eea590311145d6e1e1c8a90bed7cff64bd44c06c549"
+    },
+    {
+      "path": "upstream/pics/openclaw评价.png",
+      "bytes": 23589,
+      "sha256": "5c5d9bb766ca6d1edbf8ad5a0ed5c3d1fc7b0c39269cb41c6d80e4f89c3a19fe"
+    },
+    {
+      "path": "upstream/pics/pywechat结构图.png",
+      "bytes": 426424,
+      "sha256": "2c2f329de8db90692736d577f345ab5207a9d28fda61c50a96a5c8984566ecd6"
+    },
+    {
+      "path": "upstream/pics/pyweixin-rpa测试.png",
+      "bytes": 15856,
+      "sha256": "2d5c8abaeaede231085b73994427eb5710be5a147d088b2fcee56de6f6dc604c"
+    },
+    {
+      "path": "upstream/pics/pyweixin结构.png",
+      "bytes": 85417,
+      "sha256": "7a0e99e7df784b21d67368edaf92e905a45c52858b7b8da0c1619ea89fe4d026"
+    },
+    {
+      "path": "upstream/pics/wechat.png",
+      "bytes": 80950,
+      "sha256": "339f2b7c79582199e28145888259d5a2113a8dc1f0050a43470d6da5e72aaced"
+    },
+    {
+      "path": "upstream/pics/公众号文章url获取.png",
+      "bytes": 319535,
+      "sha256": "4dc1219325cc16059208b1f940185872a853811032274d7e5ab7c4c9c4ed5328"
+    },
+    {
+      "path": "upstream/pics/发朋友圈.png",
+      "bytes": 45242,
+      "sha256": "bf191e725963c524e9c3b020c8abec4a31afee52a211a81d4212068737230860"
+    },
+    {
+      "path": "upstream/pics/好友朋友圈内容.png",
+      "bytes": 191670,
+      "sha256": "382aec1cf822c37c6ac8c7c378f1727c8e2104b1cc9024f55ffb780074c5b239"
+    },
+    {
+      "path": "upstream/pics/好友朋友圈内容导出.png",
+      "bytes": 62357,
+      "sha256": "005edb73f72cd0f98fc3c13bf8728be27cfa3471d8909444efe758f3fc7a9d60"
+    },
+    {
+      "path": "upstream/pics/支持Skill平台.png",
+      "bytes": 47377,
+      "sha256": "105c0342980ea75b7da3229c270fe4c07c6f7aa4097841a7a019e6091b99a215"
+    },
+    {
+      "path": "upstream/pics/朋友圈内容导出.png",
+      "bytes": 298750,
+      "sha256": "d2c83d040057744287f5f7fa792b75edb7074fb440b4cf24d83365444505fee9"
+    },
+    {
+      "path": "upstream/pics/朋友圈数据获取.png",
+      "bytes": 49376,
+      "sha256": "e3c381942f3ec4247cda75814f72e2625ba211fb0513a8cc806adb47553ae2c9"
+    },
+    {
+      "path": "upstream/pics/自动回复.png",
+      "bytes": 221726,
+      "sha256": "e6e2132aacebe61e07b59c0199a8e8359fff5fb8ce26bd77b019ecec0aa99750"
+    },
+    {
+      "path": "upstream/pywechat操作手册.docx",
+      "bytes": 545085,
+      "sha256": "a37feb42cd513c6feac95b5f48bc5069183781d9f5149f70d295187dd1f6c120"
+    },
+    {
+      "path": "upstream/pyweixin操作手册.docx",
+      "bytes": 745525,
+      "sha256": "cd3b7cf0a03d3df757ac6fb0ef4ca10769af38302c1d7ffce73b2dc1331b9322"
+    },
+    {
+      "path": "upstream/pywinauto使用方法.ipynb",
+      "bytes": 86536,
+      "sha256": "e63171847c0d1cc1cb435e671bee63628b09ec006550aebbf106c22361025f49"
+    },
+    {
+      "path": "upstream/QuickStart.md",
+      "bytes": 2744,
+      "sha256": "0dae9558bd90ff8d5904497753c76b9ae509adcac658716d1cdd046ad10594bf"
+    },
+    {
+      "path": "upstream/README.md",
+      "bytes": 16725,
+      "sha256": "0a293763d0c4675923c25cb101fb7374cd1bea247ba2f62c1557c0ae4c26d985"
+    },
+    {
+      "path": "upstream/Skill/OpenClaw/pyweixin-rpa/LICENSE.txt",
+      "bytes": 27923,
+      "sha256": "2e85d536d30f24ffdfe7ae2668420e355442677fd15aaa004f220febaa563a13"
+    },
+    {
+      "path": "upstream/Skill/OpenClaw/pyweixin-rpa/metadata.openclaw.yaml",
+      "bytes": 4209,
+      "sha256": "059d53f66285c0bf12704bed9a16a4d0d7ffd64f44beaf040e7ea6735602c34c"
+    },
+    {
+      "path": "upstream/Skill/OpenClaw/pyweixin-rpa/references/api_reference.md",
+      "bytes": 52463,
+      "sha256": "5da182268a6dfc6e64c2668760523594a7491521aae7b25c316d847248f68146"
+    },
+    {
+      "path": "upstream/Skill/OpenClaw/pyweixin-rpa/references/Weixin4.0.md",
+      "bytes": 2648,
+      "sha256": "2a6cd9222bfdaa7635b3d273dee32a9d07fd4b46a11dfef9120ad9ea87871b00"
+    },
+    {
+      "path": "upstream/Skill/OpenClaw/pyweixin-rpa/scripts/check_requirements.py",
+      "bytes": 789,
+      "sha256": "eb8c4489648590add9a3ab040062e95332fb352a760d7219e3c75ebfef8833ee"
+    },
+    {
+      "path": "upstream/Skill/OpenClaw/pyweixin-rpa/scripts/check_running_state.py",
+      "bytes": 503,
+      "sha256": "1b3d30963f3dd385b923f6529a8b426cccd5a184e6d083b95c214ee03cb5ee1d"
+    },
+    {
+      "path": "upstream/Skill/OpenClaw/pyweixin-rpa/scripts/check_visibility.py",
+      "bytes": 977,
+      "sha256": "e35a56b40d4067a6dcba314d3a4f1261ed00324a3c70a373f50058cf3b94670b"
+    },
+    {
+      "path": "upstream/Skill/OpenClaw/pyweixin-rpa/scripts/pyweixin/__init__.py",
+      "bytes": 2125,
+      "sha256": "4e9f0e99eb718457a1d58c5ae465e0f9962d94f377137b2b955622912e4b3920"
+    },
+    {
+      "path": "upstream/Skill/OpenClaw/pyweixin-rpa/scripts/pyweixin/Config.py",
+      "bytes": 8501,
+      "sha256": "8959354f3ff6a37c954686ddedcb0d448089d88b91939cb689ed9efdaa6c160e"
+    },
+    {
+      "path": "upstream/Skill/OpenClaw/pyweixin-rpa/scripts/pyweixin/Errors.py",
+      "bytes": 2007,
+      "sha256": "c4f79a0c8615dc9f6d03c8081dbd7d150fa5977b7bc7bf3c8120ee0e3dc7ee18"
+    },
+    {
+      "path": "upstream/Skill/OpenClaw/pyweixin-rpa/scripts/pyweixin/Uielements.py",
+      "bytes": 109349,
+      "sha256": "de07261bdff3a9e3e22893613ea26306c1735b075a0c08ef6197b595e747e392"
+    },
+    {
+      "path": "upstream/Skill/OpenClaw/pyweixin-rpa/scripts/pyweixin/utils.py",
+      "bytes": 46058,
+      "sha256": "5c0a845dbbc5f168ba089689794e44d78b983b4aff7a1169106530d21d747e51"
+    },
+    {
+      "path": "upstream/Skill/OpenClaw/pyweixin-rpa/scripts/pyweixin/Warnings.py",
+      "bytes": 434,
+      "sha256": "2d260bb26132c11d4e6916a5806c3e0f3ec34c2a159fd8ee765fb87570fc98a2"
+    },
+    {
+      "path": "upstream/Skill/OpenClaw/pyweixin-rpa/scripts/pyweixin/WeChatAuto.py",
+      "bytes": 233930,
+      "sha256": "07215e09ef73950eecf8744767a03b06cc49cb40a29abf45343135ce381468fb"
+    },
+    {
+      "path": "upstream/Skill/OpenClaw/pyweixin-rpa/scripts/pyweixin/WeChatTools.py",
+      "bytes": 78920,
+      "sha256": "964977005ad39c7cf0c4cb6eca3bf9ca8f162912d23b3bc5c98c0cd1bff3d1c0"
+    },
+    {
+      "path": "upstream/Skill/OpenClaw/pyweixin-rpa/scripts/pyweixin/WinSettings.py",
+      "bytes": 10996,
+      "sha256": "2584189de02a6a2f329a79564c6b146c5ac1b46a8aedf9db6b435bfe3f081746"
+    },
+    {
+      "path": "upstream/Skill/OpenClaw/pyweixin-rpa/scripts/requirements.txt",
+      "bytes": 191,
+      "sha256": "09d11c0fab3d00b022e4f6f8cded72d945629fb266f9d2daa86608650a40a0ce"
+    },
+    {
+      "path": "upstream/Skill/OpenClaw/pyweixin-rpa/SKILL.md",
+      "bytes": 14085,
+      "sha256": "a5ce45cbe8d021881b66b43b3dd8886e8fd5f105a84f93d441a6dd7757b8ef24"
+    },
+    {
+      "path": "upstream/Skill/OtherPlatforms/pyweixin-rpa/LICENSE.txt",
+      "bytes": 27923,
+      "sha256": "2e85d536d30f24ffdfe7ae2668420e355442677fd15aaa004f220febaa563a13"
+    },
+    {
+      "path": "upstream/Skill/OtherPlatforms/pyweixin-rpa/references/api_reference.md",
+      "bytes": 52330,
+      "sha256": "594f0328241c636fe4add9c273efe871d9813c543baa826669152cfde3bba785"
+    },
+    {
+      "path": "upstream/Skill/OtherPlatforms/pyweixin-rpa/references/Weixin4.0.md",
+      "bytes": 2648,
+      "sha256": "2a6cd9222bfdaa7635b3d273dee32a9d07fd4b46a11dfef9120ad9ea87871b00"
+    },
+    {
+      "path": "upstream/Skill/OtherPlatforms/pyweixin-rpa/scripts/check_requirements.py",
+      "bytes": 789,
+      "sha256": "eb8c4489648590add9a3ab040062e95332fb352a760d7219e3c75ebfef8833ee"
+    },
+    {
+      "path": "upstream/Skill/OtherPlatforms/pyweixin-rpa/scripts/check_running_state.py",
+      "bytes": 503,
+      "sha256": "1b3d30963f3dd385b923f6529a8b426cccd5a184e6d083b95c214ee03cb5ee1d"
+    },
+    {
+      "path": "upstream/Skill/OtherPlatforms/pyweixin-rpa/scripts/check_visibility.py",
+      "bytes": 977,
+      "sha256": "e35a56b40d4067a6dcba314d3a4f1261ed00324a3c70a373f50058cf3b94670b"
+    },
+    {
+      "path": "upstream/Skill/OtherPlatforms/pyweixin-rpa/scripts/pyweixin/__init__.py",
+      "bytes": 2125,
+      "sha256": "4e9f0e99eb718457a1d58c5ae465e0f9962d94f377137b2b955622912e4b3920"
+    },
+    {
+      "path": "upstream/Skill/OtherPlatforms/pyweixin-rpa/scripts/pyweixin/Config.py",
+      "bytes": 8501,
+      "sha256": "8959354f3ff6a37c954686ddedcb0d448089d88b91939cb689ed9efdaa6c160e"
+    },
+    {
+      "path": "upstream/Skill/OtherPlatforms/pyweixin-rpa/scripts/pyweixin/Errors.py",
+      "bytes": 2007,
+      "sha256": "c4f79a0c8615dc9f6d03c8081dbd7d150fa5977b7bc7bf3c8120ee0e3dc7ee18"
+    },
+    {
+      "path": "upstream/Skill/OtherPlatforms/pyweixin-rpa/scripts/pyweixin/Uielements.py",
+      "bytes": 109349,
+      "sha256": "de07261bdff3a9e3e22893613ea26306c1735b075a0c08ef6197b595e747e392"
+    },
+    {
+      "path": "upstream/Skill/OtherPlatforms/pyweixin-rpa/scripts/pyweixin/utils.py",
+      "bytes": 46058,
+      "sha256": "5c0a845dbbc5f168ba089689794e44d78b983b4aff7a1169106530d21d747e51"
+    },
+    {
+      "path": "upstream/Skill/OtherPlatforms/pyweixin-rpa/scripts/pyweixin/Warnings.py",
+      "bytes": 434,
+      "sha256": "2d260bb26132c11d4e6916a5806c3e0f3ec34c2a159fd8ee765fb87570fc98a2"
+    },
+    {
+      "path": "upstream/Skill/OtherPlatforms/pyweixin-rpa/scripts/pyweixin/WeChatAuto.py",
+      "bytes": 235597,
+      "sha256": "f3eecb5dfa1911da7edfa852897460baa8f415dbdfb0e1c982d2bf81afad69d4"
+    },
+    {
+      "path": "upstream/Skill/OtherPlatforms/pyweixin-rpa/scripts/pyweixin/WeChatTools.py",
+      "bytes": 78920,
+      "sha256": "964977005ad39c7cf0c4cb6eca3bf9ca8f162912d23b3bc5c98c0cd1bff3d1c0"
+    },
+    {
+      "path": "upstream/Skill/OtherPlatforms/pyweixin-rpa/scripts/pyweixin/WinSettings.py",
+      "bytes": 10996,
+      "sha256": "2584189de02a6a2f329a79564c6b146c5ac1b46a8aedf9db6b435bfe3f081746"
+    },
+    {
+      "path": "upstream/Skill/OtherPlatforms/pyweixin-rpa/scripts/requirements.txt",
+      "bytes": 191,
+      "sha256": "09d11c0fab3d00b022e4f6f8cded72d945629fb266f9d2daa86608650a40a0ce"
+    },
+    {
+      "path": "upstream/Skill/OtherPlatforms/pyweixin-rpa/SKILL.md",
+      "bytes": 13704,
+      "sha256": "318e8f8c748f669826dbaea5b7579e5025fbc7453118198c7fa73a591e7a9872"
+    },
+    {
+      "path": "upstream/Skill/OtherPlatforms/pyweixin-rpa.skill",
+      "bytes": 122483,
+      "sha256": "7663ca77a3673c6633d26585cd49e4cf1d28837fc4194990d8abbdc08c90b973"
+    },
+    {
+      "path": "upstream/src/pyproject.toml",
+      "bytes": 1178,
+      "sha256": "a4b26f3019d00caa512242db3b832c281765d524f55e3c2134ff4ac6296d675b"
+    },
+    {
+      "path": "upstream/src/pywechat/__init__.py",
+      "bytes": 2357,
+      "sha256": "edd26b12b13a01a9d15a5b2854b3229b49b6b77ec9954fec84648839d8cb353b"
+    },
+    {
+      "path": "upstream/src/pywechat/Config.py",
+      "bytes": 3157,
+      "sha256": "15179d9e9991f5196fb06d92d0a0a09b909b95d27dbf94b29128b53b41dd5adc"
+    },
+    {
+      "path": "upstream/src/pywechat/Errors.py",
+      "bytes": 3818,
+      "sha256": "662d47df9a8b3bc962fab96076e438f509614ffd3f2560ce70e0c433d235947d"
+    },
+    {
+      "path": "upstream/src/pywechat/Uielements.py",
+      "bytes": 106144,
+      "sha256": "5c0e4d1b3ba4bf98e63fc82f4d028359c9c053d839775cd637a44f6639e31f7c"
+    },
+    {
+      "path": "upstream/src/pywechat/utils.py",
+      "bytes": 16998,
+      "sha256": "7700db2c87d594eb333beb3ab0c3b7478aa66e1e6a0f5077c55ae1cfdae7626c"
+    },
+    {
+      "path": "upstream/src/pywechat/Warnings.py",
+      "bytes": 259,
+      "sha256": "3085b6bb1f7ce568599df77e34e46d044dcfde1003f770b04f33c9f53675adb9"
+    },
+    {
+      "path": "upstream/src/pywechat/WeChatAuto.py",
+      "bytes": 377235,
+      "sha256": "fdcab8d7a15569100831b0007fb3d811386b9b5153feb27a73b0c1e56af8c39f"
+    },
+    {
+      "path": "upstream/src/pywechat/WeChatTools.py",
+      "bytes": 95254,
+      "sha256": "c2c8a3b7f3f042f940901c51ce1e0c8bb5af5befdd891df58bdca744df2448ac"
+    },
+    {
+      "path": "upstream/src/pywechat/WinSettings.py",
+      "bytes": 8656,
+      "sha256": "63faf33bd3abf6dc014ef334dad1a8de3599b3ff329ae026f262990a096f24e4"
+    },
+    {
+      "path": "upstream/src/pyweixin/__init__.py",
+      "bytes": 2111,
+      "sha256": "b8d2c7f592cfabf30963ae1c77b3d7d95a130550d68a7f01d0942a51a9fd2592"
+    },
+    {
+      "path": "upstream/src/pyweixin/Config.py",
+      "bytes": 8501,
+      "sha256": "8959354f3ff6a37c954686ddedcb0d448089d88b91939cb689ed9efdaa6c160e"
+    },
+    {
+      "path": "upstream/src/pyweixin/Errors.py",
+      "bytes": 2007,
+      "sha256": "c4f79a0c8615dc9f6d03c8081dbd7d150fa5977b7bc7bf3c8120ee0e3dc7ee18"
+    },
+    {
+      "path": "upstream/src/pyweixin/Uielements.py",
+      "bytes": 109349,
+      "sha256": "de07261bdff3a9e3e22893613ea26306c1735b075a0c08ef6197b595e747e392"
+    },
+    {
+      "path": "upstream/src/pyweixin/utils.py",
+      "bytes": 46058,
+      "sha256": "5c0a845dbbc5f168ba089689794e44d78b983b4aff7a1169106530d21d747e51"
+    },
+    {
+      "path": "upstream/src/pyweixin/Warnings.py",
+      "bytes": 434,
+      "sha256": "2d260bb26132c11d4e6916a5806c3e0f3ec34c2a159fd8ee765fb87570fc98a2"
+    },
+    {
+      "path": "upstream/src/pyweixin/WeChatAuto.py",
+      "bytes": 235597,
+      "sha256": "f3eecb5dfa1911da7edfa852897460baa8f415dbdfb0e1c982d2bf81afad69d4"
+    },
+    {
+      "path": "upstream/src/pyweixin/WeChatTools.py",
+      "bytes": 78920,
+      "sha256": "964977005ad39c7cf0c4cb6eca3bf9ca8f162912d23b3bc5c98c0cd1bff3d1c0"
+    },
+    {
+      "path": "upstream/src/pyweixin/WinSettings.py",
+      "bytes": 10996,
+      "sha256": "2584189de02a6a2f329a79564c6b146c5ac1b46a8aedf9db6b435bfe3f081746"
+    },
+    {
+      "path": "upstream/src/README.md",
+      "bytes": 17650,
+      "sha256": "8ddf94d4451cc739910e76a79fa4cb96a57d08214e889253cf7a6264992c4306"
+    },
+    {
+      "path": "upstream/src/requirements.txt",
+      "bytes": 191,
+      "sha256": "09d11c0fab3d00b022e4f6f8cded72d945629fb266f9d2daa86608650a40a0ce"
+    },
+    {
+      "path": "upstream/src/setup.cfg",
+      "bytes": 38,
+      "sha256": "bf5dfd267c6130456c3edcff14a398c1e4068cf40840c361b5d68dab0ec1dc99"
+    },
+    {
+      "path": "upstream/src/setup.py",
+      "bytes": 1011,
+      "sha256": "d4ef32ded3301bf8498c7d5b01195fc2a58a97cb7101fb2d647632dca5062828"
+    },
+    {
+      "path": "upstream/Weixin4.0.md",
+      "bytes": 2394,
+      "sha256": "d48515001fc1680192fdc1f9340100efc8e2d568a48377973fdd0913f6c4e37d"
+    },
+    {
+      "path": "moments_library/build_import.py",
+      "bytes": 9781,
+      "sha256": "ccc0e4fc44852861ea768e1f8226ccc0de12878dbb5f30d48c2c6119c82be8f4"
+    },
+    {
+      "path": "moments_library/migrate_source.py",
+      "bytes": 8722,
+      "sha256": "eb451d229cfe651570804ab0dc31172ab36fb2f57ae570e1ce2e261b77f4af44"
+    },
+    {
+      "path": "moments_library/README.md",
+      "bytes": 4496,
+      "sha256": "d25478d72de4bd466bdbce0e13ea6196177e4c12687b54d552db0214b322604f"
+    },
+    {
+      "path": "moments_library/图片/帖子/P001_01.png",
+      "bytes": 1000757,
+      "sha256": "c8fef7a3aaa70d56d48d4bdba23b567afc411d8e8e71dd1b944cb8a6b27c17b9"
+    },
+    {
+      "path": "moments_library/图片/帖子/P002_01.png",
+      "bytes": 988684,
+      "sha256": "e427fe9a8559aa96225c0d34918f045a03d9743ec5a38074e195d1710c288547"
+    },
+    {
+      "path": "moments_library/图片/帖子/P003_01.png",
+      "bytes": 951662,
+      "sha256": "76b4de8bba2fc8583f92c3a745f746d4c66b5ce2f9b0ffd1ec066665e80d2f70"
+    },
+    {
+      "path": "moments_library/图片/帖子/P004_01.png",
+      "bytes": 1756785,
+      "sha256": "24c3de17dc80b9b8fea1f788fe908459df58eea297ded4668353057c69158f9f"
+    },
+    {
+      "path": "moments_library/图片/帖子/P005_01.png",
+      "bytes": 1649703,
+      "sha256": "c7d232597fb0e1188924aebf37881c72e3a184a731a0f5fa131ebbdac77dc82c"
+    },
+    {
+      "path": "moments_library/图片/帖子/P006_01.png",
+      "bytes": 2013090,
+      "sha256": "aa4deb9849c06655f04bd58cfe4c3494276c8fc623445bb8a6a39af4060d5795"
+    },
+    {
+      "path": "moments_library/图片/帖子/P007_01.png",
+      "bytes": 1168801,
+      "sha256": "0ac0d66c66daba52196858e0ab237fbbd8d8015414090f8ff940e9a4a1f89b0f"
+    },
+    {
+      "path": "moments_library/图片/帖子/P008_01.png",
+      "bytes": 1177818,
+      "sha256": "42e8bf91b675533e09dc21cb48194c84e11e9018519226419a69fab3707866f6"
+    },
+    {
+      "path": "moments_library/图片/帖子/P008_02.png",
+      "bytes": 1772007,
+      "sha256": "18eb9b51a41fa5879622ab1f1612e25c2d9db3702579801b29a2ea3a59437893"
+    },
+    {
+      "path": "moments_library/图片/帖子/P009_01.png",
+      "bytes": 1757366,
+      "sha256": "9b9a0850af1dfed721e7a8822b01f24bfd4f53406afc52bda57b9d8b0b01e5cc"
+    },
+    {
+      "path": "moments_library/图片/帖子/P010_01.png",
+      "bytes": 1118506,
+      "sha256": "9ebdb4263a7d89e3d79030ada1588a93471b011227236186d513c00a625946ef"
+    },
+    {
+      "path": "moments_library/图片/帖子/P010_02.png",
+      "bytes": 1709104,
+      "sha256": "8075f2caa9444b89806be68041cc7858f79fe9f237e42e6ea6ada7b8d0596e71"
+    },
+    {
+      "path": "moments_library/图片/帖子/P011_01.png",
+      "bytes": 1792594,
+      "sha256": "127ff2e266fbbab334ef9c84a5b28da0063ff9ad7b211db493d0fbeef6192ac7"
+    },
+    {
+      "path": "moments_library/图片/帖子/P012_01.png",
+      "bytes": 1738335,
+      "sha256": "7f4a4f1e730882fb1bd89c0503a223a030ea94b5da6e345afbc37056cddf9290"
+    },
+    {
+      "path": "moments_library/图片/帖子/P013_01.png",
+      "bytes": 1752465,
+      "sha256": "146dc40c8dcb3aec3ac273cb65abb36266b68529bca0132b38b8c3429b35ea75"
+    },
+    {
+      "path": "moments_library/图片/帖子/P014_01.png",
+      "bytes": 1173887,
+      "sha256": "82e06280b42e83db76511383dd36e82fd536f91f3d405f360ec979b24fd1b42e"
+    },
+    {
+      "path": "moments_library/图片/帖子/P014_02.png",
+      "bytes": 1769935,
+      "sha256": "3b5b2fd9805c081ccdf04a1f8187a65fa805cfb069128991022f8f6e13107c76"
+    },
+    {
+      "path": "moments_library/图片/帖子/P015_01.png",
+      "bytes": 1916190,
+      "sha256": "070412cb5857d150487191ef72c102cf743ab8980fdc347e021e3e1eedc08ff8"
+    },
+    {
+      "path": "moments_library/图片/帖子/P016_01.png",
+      "bytes": 1770156,
+      "sha256": "eea2358258c96147cc426a792cc9e3b7868c65dd09ee9aba10d2500d45bf9495"
+    },
+    {
+      "path": "moments_library/图片/帖子/P017_01.png",
+      "bytes": 1937074,
+      "sha256": "56f189e7aedab42dcce51878e5edcb068d8b30d85b926a5d84b213caefe502c4"
+    },
+    {
+      "path": "moments_library/图片/帖子/P018_01.png",
+      "bytes": 1787564,
+      "sha256": "fd74e2b6e1ab14fa0fa1beda590ed7c317a298e334e69e4e0622c08f407e6209"
+    },
+    {
+      "path": "moments_library/图片/帖子/P019_01.png",
+      "bytes": 1904991,
+      "sha256": "2152e039549543c9d0948564ff12dd3ff34457c382acd6287cbe15c1342a1aef"
+    },
+    {
+      "path": "moments_library/图片/帖子/P020_01.png",
+      "bytes": 1071972,
+      "sha256": "ba0e2c181c3c35e0d5bf49615a75e4768aa307f18abf31caff30a00eb4c74310"
+    },
+    {
+      "path": "moments_library/图片/帖子/P020_02.png",
+      "bytes": 1571337,
+      "sha256": "354bf5420343417513248cc29d5335cbc0319748f29758fb56f8fa89ef83bc33"
+    },
+    {
+      "path": "moments_library/文案/P001.txt",
+      "bytes": 1003,
+      "sha256": "a0be304f87640e1804625327d267c15800000339a471ecccd34a27c551406b32"
+    },
+    {
+      "path": "moments_library/文案/P002.txt",
+      "bytes": 931,
+      "sha256": "1582567e0f6c7dbb3b96ac18a57f96fd65465511813f6f3007ae6aa936af73f2"
+    },
+    {
+      "path": "moments_library/文案/P003.txt",
+      "bytes": 788,
+      "sha256": "61807410a290ec7174e3c1d158139c1a0cf90345e0fc600d4e38170bc81a0b51"
+    },
+    {
+      "path": "moments_library/文案/P004.txt",
+      "bytes": 639,
+      "sha256": "9fd470f86e77763f5013c835c3c477c18b221b18561f1976959285486f02d7a2"
+    },
+    {
+      "path": "moments_library/文案/P005.txt",
+      "bytes": 686,
+      "sha256": "c5db2a992da21be3fdbf8e65db196d5c88a470f4d48b12ea5618e7db2b8280bd"
+    },
+    {
+      "path": "moments_library/文案/P006.txt",
+      "bytes": 676,
+      "sha256": "d4a61be22a7bf370e01a47316a820b3747799d58df4643e361df120ebce1791d"
+    },
+    {
+      "path": "moments_library/文案/P007.txt",
+      "bytes": 654,
+      "sha256": "4c4dfb6377d2dbe3a68c37c15ff9f475f8903ea1e8ee4e1b0f6acd02071335e9"
+    },
+    {
+      "path": "moments_library/文案/P008.txt",
+      "bytes": 784,
+      "sha256": "7729a3a2687c835642ae55806c9f038253ed25d8050cd6c05538fbd84bb683c1"
+    },
+    {
+      "path": "moments_library/文案/P009.txt",
+      "bytes": 664,
+      "sha256": "093034c8f68ff2da8e5fd9ad2b902a1bd4eceae31a2b3ce0814f58ec5b504c0d"
+    },
+    {
+      "path": "moments_library/文案/P010.txt",
+      "bytes": 645,
+      "sha256": "1e0e7a8ff3e01311783110f224080bc97eac7ece7d5318d4f2987a828e3418bb"
+    },
+    {
+      "path": "moments_library/文案/P011.txt",
+      "bytes": 677,
+      "sha256": "5504389de5bd64bda3f22ef2e7feea8feb8632a8119f3f0cd56c98910aff203c"
+    },
+    {
+      "path": "moments_library/文案/P012.txt",
+      "bytes": 581,
+      "sha256": "08ef87b88885787797fe46e44571db022bfb6e945d8e9c72839b51836f629ecc"
+    },
+    {
+      "path": "moments_library/文案/P013.txt",
+      "bytes": 690,
+      "sha256": "655aca122bb026cca4a1ab0f4b35810799d93a4e80b29619a04584375536d656"
+    },
+    {
+      "path": "moments_library/文案/P014.txt",
+      "bytes": 647,
+      "sha256": "dd85f1a21934fa0f94be956039c61ad9d873424000413481a3f12a017a3dd107"
+    },
+    {
+      "path": "moments_library/文案/P015.txt",
+      "bytes": 601,
+      "sha256": "d472275bd71b6604eb52b894fe6f01c31b4ff8f3c8aa5477a6b1c0a026c96b10"
+    },
+    {
+      "path": "moments_library/文案/P016.txt",
+      "bytes": 749,
+      "sha256": "bfefbe10fa952a1c58b47b9074f22d182f4830f6261cb2e7fec382079de5c70e"
+    },
+    {
+      "path": "moments_library/文案/P017.txt",
+      "bytes": 570,
+      "sha256": "284f7b1bf47eb01a368b9f969e7246a2266c2900ad187a1e309bd538636ab3ea"
+    },
+    {
+      "path": "moments_library/文案/P018.txt",
+      "bytes": 949,
+      "sha256": "f464b8016ed6a4337f1e5db4a50752c1f5de12bc268b5841a72b141fb8be4771"
+    },
+    {
+      "path": "moments_library/文案/P019.txt",
+      "bytes": 572,
+      "sha256": "ba0fae82c8f05c7c34330fd2d59d32e2c360a29e4c1f21ca90864e81e212014c"
+    },
+    {
+      "path": "moments_library/文案/P020.txt",
+      "bytes": 672,
+      "sha256": "0a67b87edf637e958de1c3836002578ae0203ab448d1aa8ec82b0c41625a430d"
+    },
+    {
+      "path": "moments_library/配置/帖子配置.json",
+      "bytes": 11115,
+      "sha256": "e5bad7b0591da38f28b3115b139a33505b6bd3900d4d4d0ecdae504b1a8cb9db"
+    },
+    {
+      "path": "moments_library/配置/标签词表.json",
+      "bytes": 998,
+      "sha256": "239bcdd5d282fca4b99e7c7027e7fe7e1aba8b3e94707aa230ece60b3ddbbae6"
+    },
+    {
+      "path": "moments_library/配置/素材目录.json",
+      "bytes": 18921,
+      "sha256": "a5ab384eef975d3778693720db1531b09c38189e730369ab9a4ccd87db55fe16"
+    },
+    {
+      "path": "moments_library/配置/迁移核对清单.md",
+      "bytes": 3069,
+      "sha256": "139c3353852609b8dc7c807f1c20a4a959f9fc07be93c08d35b90ce813a4d126"
+    },
+    {
+      "path": "verification/probe_replica.py",
+      "bytes": 1299,
+      "sha256": "74f0a3f5011b76468b8c8940cae544f199d7b8e98167695f393278da0841751d"
+    },
+    {
+      "path": "verification/RESULT.md",
+      "bytes": 1988,
+      "sha256": "53c716ff8f62e2e1f290768e87ef924351433e186c48ef696f622f09776086d5"
+    },
+    {
+      "path": "verification/test-preview.png",
+      "bytes": 9627,
+      "sha256": "1107c573a40c18bc49863f268309ea3a27366d36ecfb7e308918146bbc920ce5"
+    }
+  ]
+}

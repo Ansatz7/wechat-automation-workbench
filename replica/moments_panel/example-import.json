@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "base_dir": "C:\\Users\\linyi\\Desktop\\weichat_auto_win\\replica\\moments_panel",
+  "posts": [
+    {
+      "title": "示例｜请修改后排队",
+      "text": "这是一篇导入格式示例。请替换为最终文案与图片，再设置发送时间。",
+      "media": ["example-image.png"],
+      "scheduled_at": "",
+      "visibility": "public",
+      "targets": []
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "library_posts": 20,
+  "library_images": 24,
+  "panel_records": 19,
+  "panel_body_differs_from_txt": [
+    "P002",
+    "P006",
+    "P013",
+    "P020",
+    "P017",
+    "P003",
+    "P018",
+    "P019",
+    "P005",
+    "P016",
+    "P015"
+  ],
+  "original_status_counts": {
+    "paused": 11,
+    "posted": 7,
+    "queued": 1
+  }
+}

@@ -1,0 +1,409 @@
+{
+  "version": 1,
+  "snapshot_utc": "2026-10-03T09:45:55.104367+00:00",
+  "note": "只保存可迁移内容；原排期和状态仅作历史参考，不恢复执行。默认转换跳过已发表记录。",
+  "posts": [
+    {
+      "id": "242fd43c7c574e01bb079951b5c5bdfc",
+      "library_post_id": "P002",
+      "title": "[待审核·排期预览] 写作教育类逻辑链",
+      "text": "今天给 Mia 批改大作文，看到她主体段写了一半又卡住了，字数凑不够，逻辑也推不下去。\n\n这让我想起当年我一战雅思写作也死死卡在 5.5，通篇都是口语化大空话，太懂这种憋不出论据的绝望了。后来冲到 7.5 上岸 NTU 才彻底悟透：大作文主体段绝不能只喊口号，考官看的是严密的学术因果纵深。\n\n在我们的写作单科特训里，写作总分8分的小淇老师把学术逻辑链拆成模块，我在课后带学生逐行死磕推导机制，把中间每一层的因果推导切碎了补齐，层层递进。\n\n拒绝流水线 AI 批改，纯人工逐句抠逻辑。顺着因果链改完，原来干瘪的两句话直接拓展成严密扎实的丰满段落。\n\n写作不用硬憋字数，逻辑扣紧了，内容自然水到渠成。\n\n加油哦~",
+      "media": [
+        "moments_library/图片/帖子/P002_01.png"
+      ],
+      "visibility": "exclude",
+      "targets": [
+        {
+          "type": "tag",
+          "name": "雅思老师"
+        }
+      ],
+      "scheduled_at": "",
+      "original_status": "posted",
+      "original_scheduled_at": "2026-10-01T13:00",
+      "updated_ts": 1790830815.7653003,
+      "body_differs_from_library": true
+    },
+    {
+      "id": "303651bfdf2f4f9ca07f2957ae3ef223",
+      "library_post_id": "P006",
+      "title": "[待审核·排期预览] 听力数字与拼写专项提升",
+      "text": "雅思听力最让人心痛的丢分，莫过于后面高难度的学术部分听懂了，前面的基础填空part1 部分没办法拿到全对，因为一个数字或字母拼写丢了分。\n\n比如 teen 和 ty 的重音落点、复数s等等，这些看似微小的细节，往往是很多同学卡在 6.0 始终冲不上 7.0 的致命盲区。\n\n基础分绝对不能靠运气。\n\n做教育这些年，我越来越坚信：决定上限的是思维逻辑，但决定底线的一定是基础细节。\n\n把最基础、最核心的拼写和发音规则夯扎实，建立肌肉记忆，考场上听到就能条件反射写出来，高分自然水到渠成。",
+      "media": [
+        "moments_library/图片/帖子/P006_01.png"
+      ],
+      "visibility": "exclude",
+      "targets": [
+        {
+          "type": "tag",
+          "name": "雅思老师"
+        }
+      ],
+      "scheduled_at": "",
+      "original_status": "posted",
+      "original_scheduled_at": "2026-10-02T18:00",
+      "updated_ts": 1790950473.302467,
+      "body_differs_from_library": true
+    },
+    {
+      "id": "39fd2d2f0bbd4d2faa4e821d67717fa8",
+      "library_post_id": "P009",
+      "title": "[待审核·排期预览] 写作小作文动态图数据描述",
+      "text": "今天翻看 James 刚交的小作文折线图，典型的流水账式记账：从 1990 年一路报到 2020 年，卷面上密密麻麻全是数字，却完全看不出趋势主线。\n\n他在群里问我：“老师，图里那么多数据，我不每个都写，考官会不会扣我分？”\n\n小作文的核心不是做数据搬运工，而是提炼关键特征并进行归类对比。我带着他先把 5 条线按整体上升和波动下降分成两大阵营，再只抓起点、极值和交叉点。\n\n框架一理顺，原本冗长杂乱的 200 字直接精简成逻辑分明的高分范文。\n\n写小作文抓准特征比堆砌数字有效得多。",
+      "media": [
+        "moments_library/图片/帖子/P009_01.png"
+      ],
+      "visibility": "exclude",
+      "targets": [
+        {
+          "type": "tag",
+          "name": "雅思老师"
+        }
+      ],
+      "scheduled_at": "",
+      "original_status": "queued",
+      "original_scheduled_at": "2026-10-03T18:00",
+      "updated_ts": 1790906544.7430737,
+      "body_differs_from_library": false
+    },
+    {
+      "id": "420cc1ae2ec84beea1eb766c329a774b",
+      "library_post_id": "P014",
+      "title": "[事实冲突·排期预览] 二战写作卡5.5重构破6.5全周期案例",
+      "text": "学员 Grace 赶出国留学申请截止，听力阅读都在 7.5 以上，唯独写作考了两次死死卡在 5.5，面临无条件录取无法兑现的风险。\n\n很多机构劝她报全科大课包，我们直接拦住：听读底子非常好，根本不需要浪费钱重学全科！只需 8 节写作门诊专项课。\n写作总分 8 分的小淇老师带她彻底重构学术论证思维，我每天课后纯人工逐行精改她的主体段草稿，死磕学术因果链推导。\n\n3 周高密度精批，三战写作直接冲上 6.5，总分跃升 7.5！\n精准门诊，药到病除，绝不让一门单科耽误整个留学计划。",
+      "media": [
+        "moments_library/图片/帖子/P014_01.png",
+        "moments_library/图片/帖子/P014_02.png"
+      ],
+      "visibility": "exclude",
+      "targets": [
+        {
+          "type": "tag",
+          "name": "不给看"
+        }
+      ],
+      "scheduled_at": "",
+      "original_status": "paused",
+      "original_scheduled_at": "2026-10-05T13:00",
+      "updated_ts": 1790781198.7192008,
+      "body_differs_from_library": false
+    },
+    {
+      "id": "67f4781eaf25432baf82f4b6d4e53a02",
+      "library_post_id": "P013",
+      "title": "[待审核·排期预览] 写作同意与否题型立论指导",
+      "text": "今天看学员Leo交上来的作文，题目问 Agree or Disagree。他正文第一段写赞成，第二段写反对，最后结论来了一句“各有道理”，还在群里问我：“老师，两边都讨论一下不是显得很有深度吗？”\n\n说实话，考官看到这种“和稀泥”的写法，任务完成度直接给你砸到5.5分！\n\n为什么？因为雅思官方评分标准的第一条硬指标就是：presents a clear position throughout the response，整篇文章必须有一个贯穿始终的清晰立场！\n\n不是说折中（partly agree）绝对不能写，而是两头讨好对绝大多数考生来说太难驾驭了，一不小心就写成了前言不搭后语、自己推翻自己！",
+      "media": [
+        "moments_library/图片/帖子/P013_01.png"
+      ],
+      "visibility": "exclude",
+      "targets": [
+        {
+          "type": "tag",
+          "name": "不给看"
+        }
+      ],
+      "scheduled_at": "",
+      "original_status": "paused",
+      "original_scheduled_at": "2026-10-05T09:00",
+      "updated_ts": 1790782467.079819,
+      "body_differs_from_library": true
+    },
+    {
+      "id": "6a6595f57ebe4ec9b64dc8d4d8b20eda",
+      "library_post_id": "P020",
+      "title": "[事实冲突·排期预览] 艺术生零基础15天极速提分6.5全周期案例",
+      "text": "艺术生 Oscar，专业作品集已经过关，但面临语言关最后期限，时间紧迫到极点。\n\n面对极限时间，最忌讳眉毛胡子一把抓。我们 4 位单科老师迅速会诊，为他制定了“15天极限保分矩阵”：放弃生僻偏门技巧，锁定听力基础填空与阅读主干速抓，写作死磕高分论证框架。\n\n我全程开启保姆级全天候督学，每天早晚过核心词库与高频错题。\n\n15 天后出分：总分 6.5，单项全过！\n\n专业的事交给专科名师，极限提分靠的是极致的专注与执行力。",
+      "media": [
+        "moments_library/图片/帖子/P020_01.png",
+        "moments_library/图片/帖子/P020_02.png"
+      ],
+      "visibility": "exclude",
+      "targets": [
+        {
+          "type": "tag",
+          "name": "不给看"
+        }
+      ],
+      "scheduled_at": "",
+      "original_status": "paused",
+      "original_scheduled_at": "2026-10-07T13:00",
+      "updated_ts": 1790782467.0878196,
+      "body_differs_from_library": true
+    },
+    {
+      "id": "7631774e737749b9ab659de1ef0b3798",
+      "library_post_id": "P010",
+      "title": "[事实冲突·排期预览] 在职打工人晚间2小时高效冲刺6.5全周期案例",
+      "text": "在职学员 Zoe，工作 4 年突然拿到出国深造机会，只有 2 个月时间，必须考出雅思 6.5。\n\n白天高强度上班，晚上只有不到 2 小时备考时间。如果报流水线大班，光通勤和听废话就耗光了精力。\n我们直接采用“门诊式精准补弱”：不搞几万块捆绑课包，只上针对性专项课，课上名师直击薄弱项，课后我把每日复习清单精确切碎到每 20 分钟一个动作。\n\n2 个月时间，没有浪费一分钟。\n最终首考总分 6.5，小分稳稳达标！下班路上的死磕和晚间的精准带练，全部化作最踏实的录取通知书。",
+      "media": [
+        "moments_library/图片/帖子/P010_01.png",
+        "moments_library/图片/帖子/P010_02.png"
+      ],
+      "visibility": "exclude",
+      "targets": [
+        {
+          "type": "tag",
+          "name": "不给看"
+        }
+      ],
+      "scheduled_at": "",
+      "original_status": "paused",
+      "original_scheduled_at": "2026-10-04T09:00",
+      "updated_ts": 1790782467.0548155,
+      "body_differs_from_library": false
+    },
+    {
+      "id": "80f7640034704210982dc8219edc319d",
+      "library_post_id": "P017",
+      "title": "[待审核·排期预览] 阅读小标题List of Headings专练",
+      "text": "雅思阅读里，小标题配对题（List of Headings）是很多考生的卡分绊脚石。\r\n\r\n很多同学做这段题目时，一遇到生词和大词就卡壳，来回纠结选项，不仅浪费时间，还容易被局部的细节例子带偏。\r\n\r\n小标题考查的核心不是看懂每一个生词，而是抓准段落首尾的论点与核心矛盾。\r\n\r\n做小标题题，一定要学会站在全文视角看结构功能：\r\n这段是抛出新现象、分析底层原因，还是提出解决方案？抓住骨架功能，再看选项，准确率立刻翻倍。",
+      "media": [
+        "moments_library/图片/帖子/P017_01.png"
+      ],
+      "visibility": "exclude",
+      "targets": [
+        {
+          "type": "tag",
+          "name": "不给看"
+        }
+      ],
+      "scheduled_at": "",
+      "original_status": "paused",
+      "original_scheduled_at": "2026-10-06T13:00",
+      "updated_ts": 1790779936.747227,
+      "body_differs_from_library": true
+    },
+    {
+      "id": "883112ee48ed4e0e878703013c34af68",
+      "library_post_id": "P003",
+      "title": "[已执行待核对·勿重发·排期预览] 入营三周规划督学",
+      "text": "今天新入营的同学跟我倾诉，说自己一个人备考了一个月，刷了十几套真题，越做越慌，甚至开始怀疑自己的学习能力。\n\n很多同学总陷入一个误区，以为“刷题多＝提分快”。但如果错题背后的思考逻辑没搞懂，盲目刷题只是在不断重复错误的习惯。\n\n没有清晰方向的努力，本质上是一种自我消耗。\n\n我带学生的第一步，从来不是催着去做题，而是先把整套提分路径拆明白：\n前三周分层突破，从论证核心、同义替换，再到真题模考，把每周、每天的目标精确到具体行动。\n\n看得清前面的路，脚下自然就不会慌。\n把精力从焦虑转移到每天踏踏实实的执行上，出分只是按部就班的结果。\n\n放心，我们陪你！",
+      "media": [
+        "moments_library/图片/帖子/P003_01.png"
+      ],
+      "visibility": "exclude",
+      "targets": [
+        {
+          "type": "tag",
+          "name": "雅思老师"
+        }
+      ],
+      "scheduled_at": "",
+      "original_status": "posted",
+      "original_scheduled_at": "2026-10-01T18:00",
+      "updated_ts": 1790848815.7226145,
+      "body_differs_from_library": true
+    },
+    {
+      "id": "930aec5b7e5343038236865064451686",
+      "library_post_id": "P001",
+      "title": "[待审核·排期预览] 口语发音细节批改",
+      "text": "很多同学练口语总觉得自己说得“卡”，就一股脑去背生僻大词，结果越背越不敢开口。\n\n其实今天听 Emily 的打卡录音就特别典型：她一直以为是自己词汇量不够，我把录音拆开来逐条人工复盘才发现，卡顿的根源根本不在词汇，而是发音的微小细节——重音位置跑偏和节奏过快。\n\n在我们的 1V1 专项营里，我们一直坚持“专科专教＋课后死磕”：口语8分的小田老师课上拆解底层发音逻辑与语流，我作为督学学姐在课后死磕打卡清单。录音发过来，纯人工逐条精批，哪两处重音咬偏了、哪一段该弱读，全都一条条标清楚，当场顺两遍。\n\n今晚再帮她约一个 15 分钟的专项全真模考纠错，趁热打铁把卡点彻底清空。\n\n1V1 的意义从来不是塞一堆假大空的技巧，而是名师课上带路、学姐课后盯紧，把每一个细小的卡顿当场化解掉，从容感自然就出来了。",
+      "media": [
+        "moments_library/图片/帖子/P001_01.png"
+      ],
+      "visibility": "exclude",
+      "targets": [
+        {
+          "type": "tag",
+          "name": "雅思老师"
+        }
+      ],
+      "scheduled_at": "",
+      "original_status": "posted",
+      "original_scheduled_at": "2026-10-01T09:00",
+      "updated_ts": 1790816416.4908478,
+      "body_differs_from_library": false
+    },
+    {
+      "id": "93eef6f0d5ce4db2bfdca99944e40fd6",
+      "library_post_id": "P018",
+      "title": "[待审核·排期预览] 写作主体段展开例证拓展",
+      "text": "今天改学员的大作文主体段，很多同学写到核心论点时都有同一个卡点：写了一两句话就觉得把道理讲完了，后面翻来覆去还是换着词重复那句空话，实在憋不出字数。\r\n\r\n很多同学在微信里焦虑：“老师，我脑子里道理都懂，但一下笔感觉一句话就到头了，怎么可能写满 250 词？”\r\n\r\n其实大作文写不够字数，病根从来不是词汇量少，而是不会把抽象的大道理落到具体的现实生活场景里。\r\n\r\n我带着学员把一个宏观抽象的观点，拆解成一件看得见的生活小事：有具体的身份场景，有日常的具体互动，有产生的前因后果。\r\n\r\n把大概念落到一个看得见的情境里，原本干瘪的三句话，顺着现实逻辑自然就能推导出扎扎实实的大半页。\r\n\r\n写作真的不用硬憋生僻大词，把事情说具体了，学术字数和逻辑纵深自然就全齐了。",
+      "media": [
+        "moments_library/图片/帖子/P018_01.png"
+      ],
+      "visibility": "exclude",
+      "targets": [
+        {
+          "type": "tag",
+          "name": "不给看"
+        }
+      ],
+      "scheduled_at": "",
+      "original_status": "paused",
+      "original_scheduled_at": "2026-10-06T18:00",
+      "updated_ts": 1790779936.7555954,
+      "body_differs_from_library": true
+    },
+    {
+      "id": "a7442bd6157e4d2d9ac6bdbb11c46a4c",
+      "library_post_id": "P012",
+      "title": "[已执行待核对·勿重发·排期预览] 阅读长难句主干速抓技巧",
+      "text": "雅思阅读中，动辄三四行的复杂长难句是拖慢做题速度、造成理解偏差的元凶。\n\n很多同学之所以觉得长难句难读，是因为试图把所有从句和修饰语一并吞下，大脑信息瞬间过载。\n\n读长难句要学会“断舍离”。\n先找核心主谓宾，抓住主干骨架；再把插入语、定语从句等修饰成分像剥洋葱一样剥离出来。不管句子包裹了多少层从句，核心逻辑一目了然。\n\n掌握了拆句逻辑，长难句不再是阅读路上的拦路虎，而是直接送分的定位坐标。",
+      "media": [
+        "moments_library/图片/帖子/P012_01.png"
+      ],
+      "visibility": "exclude",
+      "targets": [
+        {
+          "type": "tag",
+          "name": "不给看"
+        }
+      ],
+      "scheduled_at": "",
+      "original_status": "paused",
+      "original_scheduled_at": "2026-10-04T18:00",
+      "updated_ts": 1790782467.0728137,
+      "body_differs_from_library": false
+    },
+    {
+      "id": "aa06b1f4c968412ba71aa5340756b514",
+      "library_post_id": "P019",
+      "title": "[待审核·排期预览] 考前三天全真模考点睛",
+      "text": "距离考试只剩最后三天，模考的意义已经不在于追求满分，而在于调试出最佳的临场生物钟。\r\n\r\n严格按照考试时间做一套全真模拟，熟悉填涂答题卡的时间，适应考场上的注意力集中度。\r\n\r\n在考场上遇到严肃的考官、或者口语被频繁打断，千万不要自乱阵脚。考官的打断往往只是为了控制时间，或者你的得分点已经采集完毕。\r\n\r\n保持平常心，把平时的积累毫无保留地展现出来。\r\n越到最后，越拼心态。稳住节奏，胜利就在眼前。",
+      "media": [
+        "moments_library/图片/帖子/P019_01.png"
+      ],
+      "visibility": "exclude",
+      "targets": [
+        {
+          "type": "tag",
+          "name": "不给看"
+        }
+      ],
+      "scheduled_at": "",
+      "original_status": "paused",
+      "original_scheduled_at": "2026-10-07T09:00",
+      "updated_ts": 1790779936.7632725,
+      "body_differs_from_library": true
+    },
+    {
+      "id": "c3d64f0978504dc4b1f8c4f73de0afdf",
+      "library_post_id": "P007",
+      "title": "[待审核·排期预览] 考前一周焦虑疏导与心态稳固",
+      "text": "考前一周，很多同学容易陷入巨大的内耗：做错一道题就觉得天塌了，听到别人学得好就心慌意乱。\n\n这个时候，比盲目刷题更重要的是稳住心神。\n\n考前最后几天，记住三点：\n第一，停止做任何未知的偏题怪题，把做过的错题本从头到尾过一遍，巩固确定性得分；\n第二，按照正式考试时间调整生物钟，把大脑最兴奋的状态调试到上午 9 点；\n第三，接纳适度的紧张，心跳加速是身体在调动潜能，带着平常心进考场。\n\n走过最艰难的备考周期，你远比自己想象的要强大。稳住，就能赢。",
+      "media": [
+        "moments_library/图片/帖子/P007_01.png"
+      ],
+      "visibility": "exclude",
+      "targets": [
+        {
+          "type": "tag",
+          "name": "雅思老师"
+        }
+      ],
+      "scheduled_at": "",
+      "original_status": "posted",
+      "original_scheduled_at": "2026-10-03T09:00",
+      "updated_ts": 1790991073.825327,
+      "body_differs_from_library": false
+    },
+    {
+      "id": "d8642c16e6ef4ec6aa4fa19cb3758173",
+      "library_post_id": "P011",
+      "title": "[待审核·排期预览] 口语Part2素材故事线重构",
+      "text": "今天给 Ryan 梳理口语 Part 2 话题库，他拿出来厚厚一本网上整理的答案范文，整整背了两个多星期，一模拟依然神色紧张、背诵感扑面而来。\n\n我和他讲：“考官听过成百上千个考生背同一套模板，只要你眼神一飘、语调平直，立刻就会被判定为背诵。”\n\n我们当场把网上的套话全删了，从他大学期间自己带队做无人机项目的真实经历里挖故事。哪个环节差点搞砸、怎么通宵调试、最后拿到名次时的感受……\n\n用真实经历搭出的素材网，不仅完全不用死记硬背，表达时的微表情和眼神都充满了笃定与自信。",
+      "media": [
+        "moments_library/图片/帖子/P011_01.png"
+      ],
+      "visibility": "exclude",
+      "targets": [
+        {
+          "type": "tag",
+          "name": "不给看"
+        }
+      ],
+      "scheduled_at": "",
+      "original_status": "paused",
+      "original_scheduled_at": "2026-10-04T13:00",
+      "updated_ts": 1790782467.0638132,
+      "body_differs_from_library": false
+    },
+    {
+      "id": "e793a7ad43bf4752848875e6b38e9847",
+      "library_post_id": "P004",
+      "title": "[待审核·排期预览] 口语语速与语法精批",
+      "text": "刚才听 Daniel 的口语打卡录音，发现他语速飙得飞快，结果中间连吞了好几个尾音，单复数语法也跟着失控，连喘气都慌慌张张。\n\n他跟我坦白：“老师，我总觉得说得越快，考官才会觉得我越流利。”\n\n其实雅思口语评分里的流利度，从来不等于语速快，而是自然的节奏与连贯。我让他把语速刻意压慢半拍，重点把意群停顿和关键词重音落稳。\n\n调整之后再听录音，那种从容不迫的交流感一下子出来了，语法错误也骤减了一半。\n\n口语的高级感，往往始于敢于把节奏慢下来。",
+      "media": [
+        "moments_library/图片/帖子/P004_01.png"
+      ],
+      "visibility": "exclude",
+      "targets": [
+        {
+          "type": "tag",
+          "name": "雅思老师"
+        }
+      ],
+      "scheduled_at": "",
+      "original_status": "posted",
+      "original_scheduled_at": "2026-10-02T09:00",
+      "updated_ts": 1790903012.561123,
+      "body_differs_from_library": false
+    },
+    {
+      "id": "e944aac482234bfa82f4dae9b9930551",
+      "library_post_id": "P005",
+      "title": "[待审核·排期预览] 阅读同义替换题型突破",
+      "text": "很多同学做雅思阅读总在抱怨时间不够、生词太多，一篇文章读到崩溃。\n\n但雅思阅读从根本上说，从来不是考你把整篇文章一字不漏地翻译出来，它的出题规律是“精准检索与同义替换”。\n\n今天带学生做完这一组专项训练，做题正确率直接翻倍。她下课后特别开心跟我说，幸好一直坚持做雅思阅读的反思和同义替换的积累。\n\n学会识别词性变换、近义表达，你会发现答案往往就清清楚楚摆在定位句里。\n\n阅读不是凭感觉去蒙，而是有依据地定位与判断。把这套逻辑练透，心里踏实多了。",
+      "media": [
+        "moments_library/图片/帖子/P005_01.png"
+      ],
+      "visibility": "exclude",
+      "targets": [
+        {
+          "type": "tag",
+          "name": "雅思老师"
+        }
+      ],
+      "scheduled_at": "",
+      "original_status": "posted",
+      "original_scheduled_at": "2026-10-02T13:00",
+      "updated_ts": 1790917712.823527,
+      "body_differs_from_library": true
+    },
+    {
+      "id": "f196e0e8846d43abbb124e1bed3a9e1f",
+      "library_post_id": "P016",
+      "title": "[待审核·排期预览] 口语连贯度与停顿模式修正",
+      "text": "今天给 Alex 做口语 Part 3 模拟复盘，听录音时他特别焦虑：“老师，我一遇到抽象题需要想思路，就下意识一直拖长音‘呃——’，考官会不会觉得我很不流利？”\r\n\r\n其实卡壳并不可怕，可怕的是让停顿变成生硬的死寂或无意义的拖音。在 1V1 陪练里，我带他专项练“意群自然断句”：构思时不要在一个单词上死拖长音，而是在完整意群结束后自然换气，顺势接一个地道的过渡小短语（like, from my perspective）。\r\n\r\n带着他把语速和停顿节点重新压实顺了两遍，录音里的从容感立马就出来了。\r\n\r\n口语 7 分的高级流利度，往往就藏在这些手把手打磨出来的表达节奏里。",
+      "media": [
+        "moments_library/图片/帖子/P016_01.png"
+      ],
+      "visibility": "exclude",
+      "targets": [
+        {
+          "type": "tag",
+          "name": "不给看"
+        }
+      ],
+      "scheduled_at": "",
+      "original_status": "paused",
+      "original_scheduled_at": "2026-10-06T09:00",
+      "updated_ts": 1790779936.738592,
+      "body_differs_from_library": true
+    },
+    {
+      "id": "f625e72da67f4553aab4b1e53c8f60e1",
+      "library_post_id": "P015",
+      "title": "[待审核·排期预览] 听力多选题干扰项排查",
+      "text": "很多同学做雅思听力选择题，最大的痛点就是“听到原词就以为是答案”。\r\n\r\n录音里考官最擅长打心理战：先抛出一个显眼的正面选项词来诱惑你，紧接着用一个极其隐蔽的反转或限定词把这个选项彻底否定掉。\r\n\r\n如果不看清出题套路，一听到熟词就急着下笔，几乎一选一个坑。\r\n\r\n做多选题的关键不是盲目追原词，而是建立反向排除意识，把考官预设的干扰烟雾弹逐层剥开。\r\n\r\n抓准了转折与否定的命题逻辑，听力选择题再也不会被考官牵着鼻子走。",
+      "media": [
+        "moments_library/图片/帖子/P015_01.png"
+      ],
+      "visibility": "exclude",
+      "targets": [
+        {
+          "type": "tag",
+          "name": "不给看"
+        }
+      ],
+      "scheduled_at": "",
+      "original_status": "paused",
+      "original_scheduled_at": "2026-10-05T18:00",
+      "updated_ts": 1790779936.7285392,
+      "body_differs_from_library": true
+    }
+  ]
+}

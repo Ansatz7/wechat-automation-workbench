@@ -1,0 +1,701 @@
+{
+  "version": 1,
+  "source_root": "C:\\Users\\linyi\\OneDrive\\教培事业_电脑端备份_20260714\\【待发朋友圈图文库】",
+  "assets": [
+    {
+      "id": "T001",
+      "path": "文案/P001.txt",
+      "kind": "text",
+      "owner_post_id": "P001",
+      "tags": [
+        "服务展示",
+        "口语",
+        "发音",
+        "批改图"
+      ],
+      "reuse_scope": "改写参考",
+      "source": "001_口语发音细节批改/朋友圈文案.txt",
+      "fact_status": "待核对"
+    },
+    {
+      "id": "I001_01",
+      "path": "图片/帖子/P001_01.png",
+      "kind": "image",
+      "owner_post_id": "P001",
+      "case_id": "P001",
+      "tags": [
+        "服务展示",
+        "口语",
+        "发音",
+        "聊天图"
+      ],
+      "reuse_scope": "仅同一案例",
+      "source": "001_口语发音细节批改/朋友圈配图.png",
+      "fact_status": "待核对"
+    },
+    {
+      "id": "T002",
+      "path": "文案/P002.txt",
+      "kind": "text",
+      "owner_post_id": "P002",
+      "tags": [
+        "服务展示",
+        "写作",
+        "逻辑链",
+        "批改图"
+      ],
+      "reuse_scope": "改写参考",
+      "source": "002_写作教育类逻辑链/朋友圈文案.txt",
+      "fact_status": "待核对"
+    },
+    {
+      "id": "I002_01",
+      "path": "图片/帖子/P002_01.png",
+      "kind": "image",
+      "owner_post_id": "P002",
+      "case_id": "P002",
+      "tags": [
+        "服务展示",
+        "写作",
+        "逻辑链",
+        "聊天图"
+      ],
+      "reuse_scope": "仅同一案例",
+      "source": "002_写作教育类逻辑链/朋友圈配图.png",
+      "fact_status": "待核对"
+    },
+    {
+      "id": "T003",
+      "path": "文案/P003.txt",
+      "kind": "text",
+      "owner_post_id": "P003",
+      "tags": [
+        "服务展示",
+        "督学",
+        "入营规划",
+        "在职备考"
+      ],
+      "reuse_scope": "改写参考",
+      "source": "003_入营三周规划督学/朋友圈文案.txt",
+      "fact_status": "待核对"
+    },
+    {
+      "id": "I003_01",
+      "path": "图片/帖子/P003_01.png",
+      "kind": "image",
+      "owner_post_id": "P003",
+      "case_id": "P003",
+      "tags": [
+        "服务展示",
+        "督学",
+        "聊天图",
+        "在职备考"
+      ],
+      "reuse_scope": "仅同一案例",
+      "source": "003_入营三周规划督学/朋友圈配图.png",
+      "fact_status": "待核对"
+    },
+    {
+      "id": "T004",
+      "path": "文案/P004.txt",
+      "kind": "text",
+      "owner_post_id": "P004",
+      "tags": [
+        "干货类",
+        "口语",
+        "语速",
+        "语法"
+      ],
+      "reuse_scope": "改写参考",
+      "source": "004_口语语速与语法精批/朋友圈文案.txt",
+      "fact_status": "待核对"
+    },
+    {
+      "id": "I004_01",
+      "path": "图片/帖子/P004_01.png",
+      "kind": "image",
+      "owner_post_id": "P004",
+      "case_id": "P004",
+      "tags": [
+        "干货类",
+        "口语",
+        "语速",
+        "聊天图"
+      ],
+      "reuse_scope": "仅同一案例",
+      "source": "004_口语语速与语法精批/朋友圈配图.png",
+      "fact_status": "待核对"
+    },
+    {
+      "id": "T005",
+      "path": "文案/P005.txt",
+      "kind": "text",
+      "owner_post_id": "P005",
+      "tags": [
+        "干货类",
+        "阅读",
+        "同义替换",
+        "解题方法"
+      ],
+      "reuse_scope": "改写参考",
+      "source": "005_阅读同义替换题型突破/朋友圈文案.txt",
+      "fact_status": "待核对"
+    },
+    {
+      "id": "I005_01",
+      "path": "图片/帖子/P005_01.png",
+      "kind": "image",
+      "owner_post_id": "P005",
+      "case_id": "P005",
+      "tags": [
+        "干货类",
+        "阅读",
+        "同义替换",
+        "聊天图"
+      ],
+      "reuse_scope": "仅同一案例",
+      "source": "005_阅读同义替换题型突破/朋友圈配图.png",
+      "fact_status": "待核对"
+    },
+    {
+      "id": "T006",
+      "path": "文案/P006.txt",
+      "kind": "text",
+      "owner_post_id": "P006",
+      "tags": [
+        "干货类",
+        "听力",
+        "数字拼写",
+        "解题方法"
+      ],
+      "reuse_scope": "改写参考",
+      "source": "006_听力数字与拼写专项提升/朋友圈文案.txt",
+      "fact_status": "待核对"
+    },
+    {
+      "id": "I006_01",
+      "path": "图片/帖子/P006_01.png",
+      "kind": "image",
+      "owner_post_id": "P006",
+      "case_id": "P006",
+      "tags": [
+        "干货类",
+        "听力",
+        "数字拼写",
+        "聊天图"
+      ],
+      "reuse_scope": "仅同一案例",
+      "source": "006_听力数字与拼写专项提升/朋友圈配图.png",
+      "fact_status": "待核对"
+    },
+    {
+      "id": "T007",
+      "path": "文案/P007.txt",
+      "kind": "text",
+      "owner_post_id": "P007",
+      "tags": [
+        "干货类",
+        "全科备考",
+        "考前心态"
+      ],
+      "reuse_scope": "改写参考",
+      "source": "007_考前一周焦虑疏导与心态稳固/朋友圈文案.txt",
+      "fact_status": "待核对"
+    },
+    {
+      "id": "I007_01",
+      "path": "图片/帖子/P007_01.png",
+      "kind": "image",
+      "owner_post_id": "P007",
+      "case_id": "P007",
+      "tags": [
+        "干货类",
+        "全科备考",
+        "考前心态",
+        "聊天图"
+      ],
+      "reuse_scope": "仅同一案例",
+      "source": "007_考前一周焦虑疏导与心态稳固/朋友圈配图.png",
+      "fact_status": "待核对"
+    },
+    {
+      "id": "T008",
+      "path": "文案/P008.txt",
+      "kind": "text",
+      "owner_post_id": "P008",
+      "tags": [
+        "个例类",
+        "全科备考",
+        "首考出分",
+        "留学申请"
+      ],
+      "reuse_scope": "改写参考",
+      "source": "008_大三工科四级刚过首考7.0全周期逆袭案例/朋友圈文案.txt",
+      "fact_status": "待核对"
+    },
+    {
+      "id": "I008_01",
+      "path": "图片/帖子/P008_01.png",
+      "kind": "image",
+      "owner_post_id": "P008",
+      "case_id": "P008",
+      "tags": [
+        "个例类",
+        "报名",
+        "转账",
+        "聊天图"
+      ],
+      "reuse_scope": "仅同一案例",
+      "source": "008_大三工科四级刚过首考7.0全周期逆袭案例/01_报名缴费与转账凭证.png",
+      "fact_status": "待核对"
+    },
+    {
+      "id": "I008_02",
+      "path": "图片/帖子/P008_02.png",
+      "kind": "image",
+      "owner_post_id": "P008",
+      "case_id": "P008",
+      "tags": [
+        "个例类",
+        "成绩单",
+        "出分报喜",
+        "聊天图"
+      ],
+      "reuse_scope": "仅同一案例",
+      "source": "008_大三工科四级刚过首考7.0全周期逆袭案例/02_官方成绩单与查分报喜.png",
+      "fact_status": "待核对"
+    },
+    {
+      "id": "T009",
+      "path": "文案/P009.txt",
+      "kind": "text",
+      "owner_post_id": "P009",
+      "tags": [
+        "干货类",
+        "写作",
+        "小作文",
+        "解题方法"
+      ],
+      "reuse_scope": "改写参考",
+      "source": "009_写作小作文动态图数据描述/朋友圈文案.txt",
+      "fact_status": "待核对"
+    },
+    {
+      "id": "I009_01",
+      "path": "图片/帖子/P009_01.png",
+      "kind": "image",
+      "owner_post_id": "P009",
+      "case_id": "P009",
+      "tags": [
+        "干货类",
+        "写作",
+        "小作文",
+        "聊天图"
+      ],
+      "reuse_scope": "仅同一案例",
+      "source": "009_写作小作文动态图数据描述/朋友圈配图.png",
+      "fact_status": "待核对"
+    },
+    {
+      "id": "T010",
+      "path": "文案/P010.txt",
+      "kind": "text",
+      "owner_post_id": "P010",
+      "tags": [
+        "个例类",
+        "在职备考",
+        "全科备考",
+        "出分报喜"
+      ],
+      "reuse_scope": "改写参考",
+      "source": "010_在职打工人晚间2小时高效冲刺6.5全周期案例/朋友圈文案.txt",
+      "fact_status": "待核对"
+    },
+    {
+      "id": "I010_01",
+      "path": "图片/帖子/P010_01.png",
+      "kind": "image",
+      "owner_post_id": "P010",
+      "case_id": "P010",
+      "tags": [
+        "个例类",
+        "在职备考",
+        "全科备考",
+        "报名",
+        "转账",
+        "聊天图"
+      ],
+      "reuse_scope": "仅同一案例",
+      "source": "010_在职打工人晚间2小时高效冲刺6.5全周期案例/01_报名缴费与转账凭证.png",
+      "fact_status": "待核对"
+    },
+    {
+      "id": "I010_02",
+      "path": "图片/帖子/P010_02.png",
+      "kind": "image",
+      "owner_post_id": "P010",
+      "case_id": "P010",
+      "tags": [
+        "个例类",
+        "在职备考",
+        "全科备考",
+        "成绩单",
+        "出分报喜",
+        "聊天图"
+      ],
+      "reuse_scope": "仅同一案例",
+      "source": "010_在职打工人晚间2小时高效冲刺6.5全周期案例/02_官方成绩单与查分报喜.png",
+      "fact_status": "待核对"
+    },
+    {
+      "id": "T011",
+      "path": "文案/P011.txt",
+      "kind": "text",
+      "owner_post_id": "P011",
+      "tags": [
+        "干货类",
+        "口语",
+        "口语Part2",
+        "解题方法"
+      ],
+      "reuse_scope": "改写参考",
+      "source": "011_口语Part2素材故事线重构/朋友圈文案.txt",
+      "fact_status": "待核对"
+    },
+    {
+      "id": "I011_01",
+      "path": "图片/帖子/P011_01.png",
+      "kind": "image",
+      "owner_post_id": "P011",
+      "case_id": "P011",
+      "tags": [
+        "干货类",
+        "口语",
+        "口语Part2",
+        "聊天图"
+      ],
+      "reuse_scope": "仅同一案例",
+      "source": "011_口语Part2素材故事线重构/朋友圈配图.png",
+      "fact_status": "待核对"
+    },
+    {
+      "id": "T012",
+      "path": "文案/P012.txt",
+      "kind": "text",
+      "owner_post_id": "P012",
+      "tags": [
+        "干货类",
+        "阅读",
+        "长难句",
+        "解题方法"
+      ],
+      "reuse_scope": "改写参考",
+      "source": "012_阅读长难句主干速抓技巧/朋友圈文案.txt",
+      "fact_status": "不涉及分数凭证"
+    },
+    {
+      "id": "I012_01",
+      "path": "图片/帖子/P012_01.png",
+      "kind": "image",
+      "owner_post_id": "P012",
+      "case_id": "P012",
+      "tags": [
+        "干货类",
+        "阅读",
+        "长难句",
+        "聊天图"
+      ],
+      "reuse_scope": "仅同一案例",
+      "source": "012_阅读长难句主干速抓技巧/朋友圈配图.png",
+      "fact_status": "待核对"
+    },
+    {
+      "id": "T013",
+      "path": "文案/P013.txt",
+      "kind": "text",
+      "owner_post_id": "P013",
+      "tags": [
+        "干货类",
+        "写作",
+        "同意与否",
+        "解题方法"
+      ],
+      "reuse_scope": "改写参考",
+      "source": "013_写作同意与否题型立论指导/朋友圈文案.txt",
+      "fact_status": "待核对"
+    },
+    {
+      "id": "I013_01",
+      "path": "图片/帖子/P013_01.png",
+      "kind": "image",
+      "owner_post_id": "P013",
+      "case_id": "P013",
+      "tags": [
+        "干货类",
+        "写作",
+        "同意与否",
+        "聊天图"
+      ],
+      "reuse_scope": "仅同一案例",
+      "source": "013_写作同意与否题型立论指导/朋友圈配图.png",
+      "fact_status": "待核对"
+    },
+    {
+      "id": "T014",
+      "path": "文案/P014.txt",
+      "kind": "text",
+      "owner_post_id": "P014",
+      "tags": [
+        "个例类",
+        "写作",
+        "单科提分",
+        "出分报喜"
+      ],
+      "reuse_scope": "改写参考",
+      "source": "014_二战写作卡5.5重构破6.5全周期案例/朋友圈文案.txt",
+      "fact_status": "待核对"
+    },
+    {
+      "id": "I014_01",
+      "path": "图片/帖子/P014_01.png",
+      "kind": "image",
+      "owner_post_id": "P014",
+      "case_id": "P014",
+      "tags": [
+        "个例类",
+        "写作",
+        "单科提分",
+        "报名",
+        "转账",
+        "聊天图"
+      ],
+      "reuse_scope": "仅同一案例",
+      "source": "014_二战写作卡5.5重构破6.5全周期案例/01_报名缴费与转账凭证.png",
+      "fact_status": "待核对"
+    },
+    {
+      "id": "I014_02",
+      "path": "图片/帖子/P014_02.png",
+      "kind": "image",
+      "owner_post_id": "P014",
+      "case_id": "P014",
+      "tags": [
+        "个例类",
+        "写作",
+        "单科提分",
+        "成绩单",
+        "出分报喜",
+        "聊天图"
+      ],
+      "reuse_scope": "仅同一案例",
+      "source": "014_二战写作卡5.5重构破6.5全周期案例/02_官方成绩单与查分报喜.png",
+      "fact_status": "待核对"
+    },
+    {
+      "id": "T015",
+      "path": "文案/P015.txt",
+      "kind": "text",
+      "owner_post_id": "P015",
+      "tags": [
+        "干货类",
+        "听力",
+        "多选题",
+        "解题方法"
+      ],
+      "reuse_scope": "改写参考",
+      "source": "015_听力多选题干扰项排查/朋友圈文案.txt",
+      "fact_status": "待核对"
+    },
+    {
+      "id": "I015_01",
+      "path": "图片/帖子/P015_01.png",
+      "kind": "image",
+      "owner_post_id": "P015",
+      "case_id": "P015",
+      "tags": [
+        "干货类",
+        "听力",
+        "多选题",
+        "聊天图"
+      ],
+      "reuse_scope": "仅同一案例",
+      "source": "015_听力多选题干扰项排查/朋友圈配图.png",
+      "fact_status": "待核对"
+    },
+    {
+      "id": "T016",
+      "path": "文案/P016.txt",
+      "kind": "text",
+      "owner_post_id": "P016",
+      "tags": [
+        "干货类",
+        "口语",
+        "连贯度",
+        "解题方法"
+      ],
+      "reuse_scope": "改写参考",
+      "source": "016_口语连贯度与停顿模式修正/朋友圈文案.txt",
+      "fact_status": "待核对"
+    },
+    {
+      "id": "I016_01",
+      "path": "图片/帖子/P016_01.png",
+      "kind": "image",
+      "owner_post_id": "P016",
+      "case_id": "P016",
+      "tags": [
+        "干货类",
+        "口语",
+        "连贯度",
+        "聊天图"
+      ],
+      "reuse_scope": "仅同一案例",
+      "source": "016_口语连贯度与停顿模式修正/朋友圈配图.png",
+      "fact_status": "待核对"
+    },
+    {
+      "id": "T017",
+      "path": "文案/P017.txt",
+      "kind": "text",
+      "owner_post_id": "P017",
+      "tags": [
+        "干货类",
+        "阅读",
+        "小标题题",
+        "解题方法"
+      ],
+      "reuse_scope": "改写参考",
+      "source": "017_阅读小标题List of Headings专练/朋友圈文案.txt",
+      "fact_status": "待核对"
+    },
+    {
+      "id": "I017_01",
+      "path": "图片/帖子/P017_01.png",
+      "kind": "image",
+      "owner_post_id": "P017",
+      "case_id": "P017",
+      "tags": [
+        "干货类",
+        "阅读",
+        "小标题题",
+        "聊天图"
+      ],
+      "reuse_scope": "仅同一案例",
+      "source": "017_阅读小标题List of Headings专练/朋友圈配图.png",
+      "fact_status": "待核对"
+    },
+    {
+      "id": "T018",
+      "path": "文案/P018.txt",
+      "kind": "text",
+      "owner_post_id": "P018",
+      "tags": [
+        "干货类",
+        "写作",
+        "主体段",
+        "解题方法"
+      ],
+      "reuse_scope": "改写参考",
+      "source": "018_写作主体段展开例证拓展/朋友圈文案.txt",
+      "fact_status": "待核对"
+    },
+    {
+      "id": "I018_01",
+      "path": "图片/帖子/P018_01.png",
+      "kind": "image",
+      "owner_post_id": "P018",
+      "case_id": "P018",
+      "tags": [
+        "干货类",
+        "写作",
+        "主体段",
+        "聊天图"
+      ],
+      "reuse_scope": "仅同一案例",
+      "source": "018_写作主体段展开例证拓展/朋友圈配图.png",
+      "fact_status": "待核对"
+    },
+    {
+      "id": "T019",
+      "path": "文案/P019.txt",
+      "kind": "text",
+      "owner_post_id": "P019",
+      "tags": [
+        "干货类",
+        "全科备考",
+        "考前冲刺",
+        "模考"
+      ],
+      "reuse_scope": "改写参考",
+      "source": "019_考前三天全真模考点睛/朋友圈文案.txt",
+      "fact_status": "待核对"
+    },
+    {
+      "id": "I019_01",
+      "path": "图片/帖子/P019_01.png",
+      "kind": "image",
+      "owner_post_id": "P019",
+      "case_id": "P019",
+      "tags": [
+        "干货类",
+        "全科备考",
+        "考前冲刺",
+        "聊天图"
+      ],
+      "reuse_scope": "仅同一案例",
+      "source": "019_考前三天全真模考点睛/朋友圈配图.png",
+      "fact_status": "待核对"
+    },
+    {
+      "id": "T020",
+      "path": "文案/P020.txt",
+      "kind": "text",
+      "owner_post_id": "P020",
+      "tags": [
+        "个例类",
+        "全科备考",
+        "艺术生",
+        "考前冲刺"
+      ],
+      "reuse_scope": "改写参考",
+      "source": "020_艺术生零基础15天极速提分6.5全周期案例/朋友圈文案.txt",
+      "fact_status": "待核对"
+    },
+    {
+      "id": "I020_01",
+      "path": "图片/帖子/P020_01.png",
+      "kind": "image",
+      "owner_post_id": "P020",
+      "case_id": "P020",
+      "tags": [
+        "个例类",
+        "全科备考",
+        "艺术生",
+        "报名",
+        "转账",
+        "聊天图"
+      ],
+      "reuse_scope": "仅同一案例",
+      "source": "020_艺术生零基础15天极速提分6.5全周期案例/01_报名缴费与转账凭证.png",
+      "fact_status": "待核对"
+    },
+    {
+      "id": "I020_02",
+      "path": "图片/帖子/P020_02.png",
+      "kind": "image",
+      "owner_post_id": "P020",
+      "case_id": "P020",
+      "tags": [
+        "个例类",
+        "全科备考",
+        "艺术生",
+        "成绩单",
+        "出分报喜",
+        "聊天图"
+      ],
+      "reuse_scope": "仅同一案例",
+      "source": "020_艺术生零基础15天极速提分6.5全周期案例/02_官方成绩单与查分报喜.png",
+      "fact_status": "待核对"
+    }
+  ]
+}

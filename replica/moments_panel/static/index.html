@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>朋友圈发布台</title>
+  <link rel="stylesheet" href="/app.css?v=2">
+  <script src="/app.js?v=6" defer></script>
+</head>
+<body data-token="__PANEL_TOKEN__">
+  <header class="app-header">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">M<span>·</span></span><div><strong>朋友圈发布台</strong><small>MOMENTS STUDIO</small></div></div>
+    <div class="header-right"><a class="text-link" href="http://127.0.0.1:17866/" target="_blank" rel="noopener">消息工作台 ↗</a><span id="wechatState" class="connection">检查微信中…</span><span id="clock" class="header-clock"></span><button id="schedulerToggle" class="scheduler-button" type="button">启动定时发送</button></div>
+  </header>
+  <main class="shell">
+    <section class="overview" aria-label="队列概览">
+      <div class="overview-title"><p class="eyebrow">WECHAT / AUTOMATION</p><h1>安排好内容，<em>到点发送。</em></h1><p class="overview-note">本机微信需保持登录，电脑桌面需保持解锁。面板运行期间，队列按北京时间执行。</p></div>
+      <div class="metrics"><div><span id="metricQueued">0</span><small>待发送</small></div><div><span id="metricDraft">0</span><small>待完善</small></div><div><span id="metricReview">0</span><small>需核对</small></div><div><span id="metricPosted">0</span><small>已执行</small></div></div>
+    </section>
+    <div class="workspace">
+      <aside class="import-column">
+        <div class="pane-heading"><span class="step">01 / INPUT</span><h2>批量导入</h2><p>把 AI 定稿后的图文一次放进队列。</p></div>
+        <label id="dropZone" class="drop-zone" for="importFile"><span class="drop-symbol" aria-hidden="true">↥</span><strong>选择 JSON 或 Markdown</strong><span>也可以把文件拖到这里</span><input id="importFile" type="file" accept=".json,.md,application/json,text/markdown"></label>
+        <div id="importPreview" class="import-preview" hidden></div>
+        <div class="import-actions"><button id="importConfirm" class="button button-primary" type="button" hidden>加入队列</button><a class="text-link" href="/example-import.json" download>下载示例</a></div>
+        <details class="format-help"><summary>给写文案 AI 的导出格式 <span>＋</span></summary><div class="format-content"><p>定稿后让 AI 按统一 JSON 输出。Markdown 文件中也可以放同样的 JSON 代码块。</p><pre id="promptText">请把已确定的朋友圈图文导出为 JSON，不要改写正文。顶层使用 {"version":1,"posts":[...] }。每篇包含 title、text、media（本机图片绝对路径数组，1–9 张）、scheduled_at（北京时间 YYYY-MM-DDTHH:MM；未定时间留空）、visibility（public/private/include/exclude）、targets（指定可见时填写，如 {"type":"friend","name":"张三"} 或 {"type":"tag","name":"同学"}）。只输出合法 JSON。</pre><button id="copyPrompt" class="button button-soft" type="button">复制给 AI</button></div></details>
+        <div class="aside-footnote"><span class="note-dot"></span>导入文件不会直接发表。缺图片或缺时间的内容会保留为草稿。</div>
+      </aside>
+      <section class="queue-column" aria-label="定时发送队列">
+        <div class="queue-heading"><div><span class="step">02 / QUEUE</span><h2>发送队列</h2><p id="queueSubtitle">导入后可在这里调整内容、时间和可见范围。</p></div><div class="queue-heading-actions"><button id="manageQueue" class="button button-soft" type="button" aria-pressed="false">管理队列</button><button id="newPost" class="button button-outline" type="button">＋ 新建图文</button></div></div>
+        <div class="queue-toolbar"><div class="filters" role="tablist" aria-label="按状态筛选"><button class="filter active" data-filter="all" type="button">全部</button><button class="filter" data-filter="queued" type="button">待发送</button><button class="filter" data-filter="draft" type="button">草稿</button><button class="filter" data-filter="needs_review" type="button">需核对</button><button class="filter" data-filter="posted" type="button">已执行</button></div><button id="refreshQueue" class="icon-action" type="button" title="刷新队列" aria-label="刷新队列">↻</button></div>
+        <div id="selectionBar" class="selection-bar" hidden></div>
+        <div id="newPostArea" hidden></div>
+        <div id="queueList" class="queue-list"><div class="empty-state"><span>◎</span><h3>队列还是空的</h3><p>导入第一批图文，或从右上角新建一篇。</p></div></div>
+      </section>
+    </div>
+    <footer class="footline"><span>本机运行 · 北京时间 UTC+8</span><span>任务出错会停在「需核对」，不会自动重发。</span></footer>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

@@ -1,0 +1,488 @@
+{
+  "version": 1,
+  "posts": [
+    {
+      "id": "P001",
+      "case_id": "P001",
+      "title": "口语发音细节批改",
+      "tags": [
+        "服务展示",
+        "口语",
+        "发音",
+        "批改图"
+      ],
+      "text_asset": "T001",
+      "media_assets": [
+        "I001_01"
+      ],
+      "review_status": "待审核",
+      "scheduled_at": "2026-10-01T09:00",
+      "visibility": "exclude",
+      "targets": [
+        {
+          "type": "tag",
+          "name": "不给看"
+        }
+      ]
+    },
+    {
+      "id": "P002",
+      "case_id": "P002",
+      "title": "写作教育类逻辑链",
+      "tags": [
+        "服务展示",
+        "写作",
+        "逻辑链",
+        "批改图"
+      ],
+      "text_asset": "T002",
+      "media_assets": [
+        "I002_01"
+      ],
+      "review_status": "待审核",
+      "scheduled_at": "2026-10-01T13:00",
+      "visibility": "exclude",
+      "targets": [
+        {
+          "type": "tag",
+          "name": "不给看"
+        }
+      ]
+    },
+    {
+      "id": "P003",
+      "case_id": "P003",
+      "title": "入营三周规划督学",
+      "tags": [
+        "服务展示",
+        "督学",
+        "入营规划"
+      ],
+      "text_asset": "T003",
+      "media_assets": [
+        "I003_01"
+      ],
+      "review_status": "已执行待核对",
+      "scheduled_at": "2026-10-01T18:00",
+      "visibility": "exclude",
+      "targets": [
+        {
+          "type": "tag",
+          "name": "不给看"
+        }
+      ]
+    },
+    {
+      "id": "P004",
+      "case_id": "P004",
+      "title": "口语语速与语法精批",
+      "tags": [
+        "干货类",
+        "口语",
+        "语速",
+        "语法"
+      ],
+      "text_asset": "T004",
+      "media_assets": [
+        "I004_01"
+      ],
+      "review_status": "待审核",
+      "scheduled_at": "2026-10-02T09:00",
+      "visibility": "exclude",
+      "targets": [
+        {
+          "type": "tag",
+          "name": "不给看"
+        }
+      ]
+    },
+    {
+      "id": "P005",
+      "case_id": "P005",
+      "title": "阅读同义替换题型突破",
+      "tags": [
+        "干货类",
+        "阅读",
+        "同义替换",
+        "解题方法"
+      ],
+      "text_asset": "T005",
+      "media_assets": [
+        "I005_01"
+      ],
+      "review_status": "待审核",
+      "scheduled_at": "2026-10-02T13:00",
+      "visibility": "exclude",
+      "targets": [
+        {
+          "type": "tag",
+          "name": "不给看"
+        }
+      ]
+    },
+    {
+      "id": "P006",
+      "case_id": "P006",
+      "title": "听力数字与拼写专项提升",
+      "tags": [
+        "干货类",
+        "听力",
+        "数字拼写",
+        "解题方法"
+      ],
+      "text_asset": "T006",
+      "media_assets": [
+        "I006_01"
+      ],
+      "review_status": "待审核",
+      "scheduled_at": "2026-10-02T18:00",
+      "visibility": "exclude",
+      "targets": [
+        {
+          "type": "tag",
+          "name": "不给看"
+        }
+      ]
+    },
+    {
+      "id": "P007",
+      "case_id": "P007",
+      "title": "考前一周焦虑疏导与心态稳固",
+      "tags": [
+        "干货类",
+        "全科备考",
+        "考前心态"
+      ],
+      "text_asset": "T007",
+      "media_assets": [
+        "I007_01"
+      ],
+      "review_status": "待审核",
+      "scheduled_at": "2026-10-03T09:00",
+      "visibility": "exclude",
+      "targets": [
+        {
+          "type": "tag",
+          "name": "不给看"
+        }
+      ]
+    },
+    {
+      "id": "P008",
+      "case_id": "P008",
+      "title": "大三工科四级刚过首考7.0全周期逆袭案例",
+      "tags": [
+        "个例类",
+        "全科备考",
+        "首考出分"
+      ],
+      "text_asset": "T008",
+      "media_assets": [
+        "I008_01",
+        "I008_02"
+      ],
+      "review_status": "待审核",
+      "scheduled_at": "2026-10-03T13:00",
+      "visibility": "exclude",
+      "targets": [
+        {
+          "type": "tag",
+          "name": "不给看"
+        }
+      ]
+    },
+    {
+      "id": "P009",
+      "case_id": "P009",
+      "title": "写作小作文动态图数据描述",
+      "tags": [
+        "干货类",
+        "写作",
+        "小作文",
+        "解题方法"
+      ],
+      "text_asset": "T009",
+      "media_assets": [
+        "I009_01"
+      ],
+      "review_status": "待审核",
+      "scheduled_at": "2026-10-03T18:00",
+      "visibility": "exclude",
+      "targets": [
+        {
+          "type": "tag",
+          "name": "不给看"
+        }
+      ]
+    },
+    {
+      "id": "P010",
+      "case_id": "P010",
+      "title": "在职打工人晚间2小时高效冲刺6.5全周期案例",
+      "tags": [
+        "个例类",
+        "在职备考",
+        "全科备考",
+        "出分报喜"
+      ],
+      "text_asset": "T010",
+      "media_assets": [
+        "I010_01",
+        "I010_02"
+      ],
+      "review_status": "事实冲突待核对",
+      "scheduled_at": "2026-10-04T09:00",
+      "visibility": "exclude",
+      "targets": [
+        {
+          "type": "tag",
+          "name": "不给看"
+        }
+      ],
+      "review_note": "正文及聊天写总分 6.5，配图成绩单显示总分 6.0。"
+    },
+    {
+      "id": "P011",
+      "case_id": "P011",
+      "title": "口语Part2素材故事线重构",
+      "tags": [
+        "干货类",
+        "口语",
+        "口语Part2",
+        "解题方法"
+      ],
+      "text_asset": "T011",
+      "media_assets": [
+        "I011_01"
+      ],
+      "review_status": "待审核",
+      "scheduled_at": "2026-10-04T13:00",
+      "visibility": "exclude",
+      "targets": [
+        {
+          "type": "tag",
+          "name": "不给看"
+        }
+      ]
+    },
+    {
+      "id": "P012",
+      "case_id": "P012",
+      "title": "阅读长难句主干速抓技巧",
+      "tags": [
+        "干货类",
+        "阅读",
+        "长难句"
+      ],
+      "text_asset": "T012",
+      "media_assets": [
+        "I012_01"
+      ],
+      "review_status": "已执行待核对",
+      "scheduled_at": "2026-10-04T18:00",
+      "visibility": "exclude",
+      "targets": [
+        {
+          "type": "tag",
+          "name": "不给看"
+        }
+      ]
+    },
+    {
+      "id": "P013",
+      "case_id": "P013",
+      "title": "写作同意与否题型立论指导",
+      "tags": [
+        "干货类",
+        "写作",
+        "同意与否",
+        "解题方法"
+      ],
+      "text_asset": "T013",
+      "media_assets": [
+        "I013_01"
+      ],
+      "review_status": "待审核",
+      "scheduled_at": "2026-10-05T09:00",
+      "visibility": "exclude",
+      "targets": [
+        {
+          "type": "tag",
+          "name": "不给看"
+        }
+      ]
+    },
+    {
+      "id": "P014",
+      "case_id": "P014",
+      "title": "二战写作卡5.5重构破6.5全周期案例",
+      "tags": [
+        "个例类",
+        "写作",
+        "单科提分",
+        "出分报喜"
+      ],
+      "text_asset": "T014",
+      "media_assets": [
+        "I014_01",
+        "I014_02"
+      ],
+      "review_status": "事实冲突待核对",
+      "scheduled_at": "2026-10-05T13:00",
+      "visibility": "exclude",
+      "targets": [
+        {
+          "type": "tag",
+          "name": "不给看"
+        }
+      ],
+      "review_note": "正文及聊天写写作 6.5、总分 7.5，配图成绩单显示写作 7.0、总分 8.0。"
+    },
+    {
+      "id": "P015",
+      "case_id": "P015",
+      "title": "听力多选题干扰项排查",
+      "tags": [
+        "干货类",
+        "听力",
+        "多选题",
+        "解题方法"
+      ],
+      "text_asset": "T015",
+      "media_assets": [
+        "I015_01"
+      ],
+      "review_status": "待审核",
+      "scheduled_at": "2026-10-05T18:00",
+      "visibility": "exclude",
+      "targets": [
+        {
+          "type": "tag",
+          "name": "不给看"
+        }
+      ]
+    },
+    {
+      "id": "P016",
+      "case_id": "P016",
+      "title": "口语连贯度与停顿模式修正",
+      "tags": [
+        "干货类",
+        "口语",
+        "连贯度",
+        "解题方法"
+      ],
+      "text_asset": "T016",
+      "media_assets": [
+        "I016_01"
+      ],
+      "review_status": "待审核",
+      "scheduled_at": "2026-10-06T09:00",
+      "visibility": "exclude",
+      "targets": [
+        {
+          "type": "tag",
+          "name": "不给看"
+        }
+      ]
+    },
+    {
+      "id": "P017",
+      "case_id": "P017",
+      "title": "阅读小标题List of Headings专练",
+      "tags": [
+        "干货类",
+        "阅读",
+        "小标题题",
+        "解题方法"
+      ],
+      "text_asset": "T017",
+      "media_assets": [
+        "I017_01"
+      ],
+      "review_status": "待审核",
+      "scheduled_at": "2026-10-06T13:00",
+      "visibility": "exclude",
+      "targets": [
+        {
+          "type": "tag",
+          "name": "不给看"
+        }
+      ]
+    },
+    {
+      "id": "P018",
+      "case_id": "P018",
+      "title": "写作主体段展开例证拓展",
+      "tags": [
+        "干货类",
+        "写作",
+        "主体段",
+        "解题方法"
+      ],
+      "text_asset": "T018",
+      "media_assets": [
+        "I018_01"
+      ],
+      "review_status": "待审核",
+      "scheduled_at": "2026-10-06T18:00",
+      "visibility": "exclude",
+      "targets": [
+        {
+          "type": "tag",
+          "name": "不给看"
+        }
+      ]
+    },
+    {
+      "id": "P019",
+      "case_id": "P019",
+      "title": "考前三天全真模考点睛",
+      "tags": [
+        "干货类",
+        "全科备考",
+        "考前冲刺",
+        "模考"
+      ],
+      "text_asset": "T019",
+      "media_assets": [
+        "I019_01"
+      ],
+      "review_status": "待审核",
+      "scheduled_at": "2026-10-07T09:00",
+      "visibility": "exclude",
+      "targets": [
+        {
+          "type": "tag",
+          "name": "不给看"
+        }
+      ]
+    },
+    {
+      "id": "P020",
+      "case_id": "P020",
+      "title": "艺术生零基础15天极速提分6.5全周期案例",
+      "tags": [
+        "个例类",
+        "全科备考",
+        "艺术生",
+        "考前冲刺"
+      ],
+      "text_asset": "T020",
+      "media_assets": [
+        "I020_01",
+        "I020_02"
+      ],
+      "review_status": "事实冲突待核对",
+      "scheduled_at": "2026-10-07T13:00",
+      "visibility": "exclude",
+      "targets": [
+        {
+          "type": "tag",
+          "name": "不给看"
+        }
+      ],
+      "review_note": "正文及聊天写总分 6.5，配图成绩单显示总分 7.5。"
+    }
+  ]
+}
