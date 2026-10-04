@@ -291,12 +291,13 @@ class EndToEndTests(unittest.TestCase):
                     s.driver.click_has_no_effect(Selector(role="radio button", name="私密"))
                     s.invoke(s.argv(mode="private"))
                 else:
-                    original = s.driver.click
-                    def alter(window, selector):
-                        original(window, selector)
-                        if selector.name == "确定":
-                            s.driver._later(lambda: setattr(s.driver, "text", "虚构外部改写"))
-                    with patch.object(s.driver, "click", side_effect=alter):
+                    original = s.driver.set_text
+                    def alter(window, selector, text):
+                        value = original(window, selector, text)
+                        if selector == flow.TEXT:
+                            s.driver.text = "虚构外部改写"
+                        return value
+                    with patch.object(s.driver, "set_text", side_effect=alter):
                         s.invoke()
                 self.failure(s)
                 self.assertEqual(s.clicks(flow.PUBLISH), [])

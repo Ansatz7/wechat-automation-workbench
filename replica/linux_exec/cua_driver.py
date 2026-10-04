@@ -84,7 +84,8 @@ class CuaDriver:
             # 实测的错误信封可以只有 code（如 screenshot_context_missing、target_occluded），
             # 没有 success:false；成功的结果一定带 effect/elements/windows/delivery 之一。
             if (isinstance(data.get('code'), str) and data['code']
-                    and not any(k in data for k in ('effect', 'elements', 'windows', 'delivery'))):
+                    and (data.get('effect') == 'none'
+                         or not any(k in data for k in ('effect', 'elements', 'windows', 'delivery')))):
                 failed = True
                 error = data
             elif data.get('code') and data.get('success') is False:
@@ -104,7 +105,8 @@ class CuaDriver:
                     raise DriverTimeout() from None
                 if any(word in lowered for word in (
                         'point_owned_by_another_element', 'screenshot_context_missing',
-                        'stale_element', 'point_outside_window', 'action_rejected')):
+                        'stale_element', 'point_outside_window', 'action_rejected',
+                        'element_bounds_unavailable')):
                     raise ActionRejected() from None
                 if (result.returncode or any(word in lowered for word in
                         ('unavailable', 'daemon', 'connection refused', 'not found'))):

@@ -167,7 +167,8 @@ class MomentsFlowTests(unittest.TestCase):
         with self.assertRaises(FailedBeforePublish):
             self.run_flow()
         self.assert_no_publish()
-        self.assertFalse(self.visibility_calls)
+        # 先设可见范围再写正文（长正文会把可见范围行推到屏幕外），所以此时已经设过。
+        self.assertEqual(len(self.visibility_calls), 1)
 
     def test_visibility_modes_and_target_interface(self):
         for mode in ("public", "private", "exclude"):
@@ -316,12 +317,34 @@ class MomentsFlowTests(unittest.TestCase):
                 self.run_flow()
         self.assert_only_reads_after_publish()
 
-    def test_verification_rechecks_text_after_visibility(self):
+    def test_verification_rechecks_text_after_writing(self):
         self.args.publish = True
-        self.visibility_hook = lambda window: setattr(self.driver, "text", "虚构改写")
-        with self.assertRaises(FailedBeforePublish):
-            self.run_flow()
+        original = self.driver.set_text
+
+        def alter(window, selector, text):
+            value = original(window, selector, text)
+            if selector == flow.TEXT:
+                self.driver.text = "虚构改写"  # 写入后被外部改写，读回仍是对的
+            return value
+
+        with patch.object(self.driver, "set_text", side_effect=alter):
+            with self.assertRaises(FailedBeforePublish):
+                self.run_flow()
         self.assert_no_publish()
+
+    def test_visibility_is_set_before_text_is_written(self):
+        order = []
+        original = self.driver.set_text
+        self.visibility_hook = lambda window: order.append("visibility")
+
+        def spy(window, selector, text):
+            if selector == flow.TEXT:
+                order.append("text")
+            return original(window, selector, text)
+
+        with patch.object(self.driver, "set_text", side_effect=spy):
+            self.run_flow()
+        self.assertEqual(order, ["visibility", "text"])
 
     def test_confirmation_driver_failure_stops_immediately(self):
         self.args.publish = True

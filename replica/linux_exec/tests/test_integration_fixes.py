@@ -108,6 +108,21 @@ class CodeOnlyEnvelopeTests(unittest.TestCase):
         with self.assertRaises(Occluded):
             run_driver(responses, lambda d: d.press_key(WINDOW, "Escape"))
 
+    def test_element_bounds_unavailable_is_rejected_not_unavailable(self):
+        # 实测：长正文把控件推到屏幕外，cua-driver 退出码 1，信封 effect=none 带 code。
+        responses = [call("click", {"code": "element_bounds_unavailable", "effect": "none",
+                                    "element_index": 21}, exit_code=1),
+                     ]
+        sel = Selector(role="text", name="搜索", depth=4)
+        responses.insert(0, call("get_window_state", state()["structuredContent"]))
+        with self.assertRaises(ActionRejected):
+            run_driver(responses, lambda d: d.click(WINDOW, sel))
+
+    def test_code_with_effect_none_is_an_error_even_with_zero_exit(self):
+        responses = [call("press_key", {"code": "something_new", "effect": "none"})]
+        with self.assertRaises(DriverError):
+            run_driver(responses, lambda d: d.press_key(WINDOW, "Escape"))
+
     def test_success_with_effect_is_not_an_error(self):
         responses = [call("press_key", {"effect": "unverifiable", "code": "x"})]
         self.assertIsNone(run_driver(responses, lambda d: d.press_key(WINDOW, "Escape")))

@@ -170,16 +170,18 @@ def run_attempt(driver, clock, journal, args, started_at) -> dict:
 
         wait_until(editor_ready, 12, clock)
 
+    # 先设可见范围，再写正文：长正文会把「谁可以看」那一行撑到窗口和屏幕之外，
+    # 到那时 cua-driver 点不到它（element_bounds_unavailable）；读它不受影响。
+    target = args.targets[0][1] if args.targets else None
+    with _step(journal, Step.SET_VISIBILITY):
+        visibility = import_module(".visibility", __package__)
+        visibility.set_visibility(driver, clock, journal, window, args.visibility, target)
+
     with _step(journal, Step.WRITE_TEXT):
         readback = _input(driver, window, driver.set_text, TEXT, args.text)
         text_matches = readback == args.text
         if not text_matches:
             raise FailedBeforePublish(selector=TEXT)
-
-    target = args.targets[0][1] if args.targets else None
-    with _step(journal, Step.SET_VISIBILITY):
-        visibility = import_module(".visibility", __package__)
-        visibility.set_visibility(driver, clock, journal, window, args.visibility, target)
 
     with _step(journal, Step.VERIFY):
         texts = driver.find_all(window, TEXT)
