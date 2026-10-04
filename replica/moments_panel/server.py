@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parent
 PROJECT_ROOT = ROOT.parent
 STATIC = ROOT / "static"
 DATA = ROOT / "data"
-POST_SCRIPT = PROJECT_ROOT / "post_moments.py"
+POST_SCRIPT = PROJECT_ROOT / ("post_moments_linux.py" if sys.platform == "linux" else "post_moments.py")
 
 
 class Panel:
