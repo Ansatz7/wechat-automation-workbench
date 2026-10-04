@@ -81,7 +81,13 @@ class CuaDriver:
             error = data.get('error') or payload.get('error')
             failed = (result.returncode or payload.get('isError', False)
                       or data.get('isError', False) or error)
-            if data.get('code') and data.get('success') is False:
+            # 实测的错误信封可以只有 code（如 screenshot_context_missing、target_occluded），
+            # 没有 success:false；成功的结果一定带 effect/elements/windows/delivery 之一。
+            if (isinstance(data.get('code'), str) and data['code']
+                    and not any(k in data for k in ('effect', 'elements', 'windows', 'delivery'))):
+                failed = True
+                error = data
+            elif data.get('code') and data.get('success') is False:
                 failed = True
                 error = data
             if failed:

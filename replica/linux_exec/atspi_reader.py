@@ -116,6 +116,22 @@ class AtspiReader:
             raise AmbiguousElement(selector=selector, matches=len(matches))
         return matches[0]
 
+    def top_level_role(self, window_bounds: Rect) -> str | None:
+        """范围与窗口完全相同的那个顶层对象的角色名；找不到或不唯一返回 None。
+
+        cua-driver 只读得到顶层角色是 frame 的窗口，弹窗和选人窗口是 filler，
+        驱动据此决定改用 AT-SPI（见 ADR 0003）。gi 不可用时抛 DriverUnavailable。
+        """
+        self._require_available()
+        try:
+            return self._window(window_bounds).get_role_name()
+        except (ElementNotFound, AmbiguousElement):
+            return None
+        except DriverError:
+            raise
+        except Exception:
+            raise DriverUnavailable() from None
+
     def read(self, window_bounds: Rect) -> list[Element]:
         self._require_available()
         try:

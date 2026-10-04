@@ -126,10 +126,13 @@ _OUTCOMES = {
 def _kind(value):
     if value is None:
         return None
-    if isinstance(value, BaseException):
-        value = type(value).__name__
-    elif isinstance(value, type):
-        value = value.__name__
+    # 异常（或异常类）沿继承链取第一个在白名单里的类名，子类不会被记成 UnexpectedError。
+    cls = type(value) if isinstance(value, BaseException) else value
+    if isinstance(cls, type):
+        for base in cls.__mro__:
+            if base.__name__ in _ERROR_KINDS:
+                return base.__name__
+        return "UnexpectedError"
     return value if isinstance(value, str) and value in _ERROR_KINDS else "UnexpectedError"
 
 
