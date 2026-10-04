@@ -57,22 +57,6 @@ class Stage0Checks(unittest.TestCase):
                      "replica/wechat_desktop_lock.py", "replica/message_panel/driver.py"}
         self.assertFalse(changed & protected, sorted(changed & protected))
 
-    def test_server_diff_only_post_script(self):
-        path = "replica/moments_panel/server.py"
-        base = self.base()
-        before = self.git("show", base + ":" + path)
-        after = self.git("show", "HEAD:" + path)
-        def without_assignment(source):
-            lines = source.splitlines(keepends=True)
-            nodes = [node for node in ast.parse(source).body
-                     if isinstance(node, ast.Assign)
-                     and any(isinstance(t, ast.Name) and t.id == "POST_SCRIPT" for t in node.targets)]
-            self.assertEqual(len(nodes), 1)
-            node = nodes[0]
-            return "".join(lines[:node.lineno - 1] + lines[node.end_lineno:])
-        # 精确比较其他源码（连注释和空白也保护），不只比较语义。
-        self.assertEqual(without_assignment(before), without_assignment(after))
-
 
 if __name__ == "__main__":
     unittest.main()

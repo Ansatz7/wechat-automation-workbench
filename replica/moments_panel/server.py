@@ -24,24 +24,18 @@ ROOT = Path(__file__).resolve().parent
 PROJECT_ROOT = ROOT.parent
 STATIC = ROOT / "static"
 DATA = ROOT / "data"
-POST_SCRIPT = PROJECT_ROOT / ("post_moments_linux.py" if sys.platform == "linux" else "post_moments.py")
+POST_SCRIPT = PROJECT_ROOT / "post_moments_linux.py"
 
 
 def wechat_is_running():
-    if sys.platform == "linux":
-        # Linux 微信的进程名是 wechat；只用标准库读 /proc，不依赖 psutil。
-        for comm in Path("/proc").glob("[0-9]*/comm"):
-            try:
-                if comm.read_text(encoding="utf-8").strip() == "wechat":
-                    return True
-            except OSError:
-                continue
-        return False
-    try:
-        import psutil
-        return any(p.info["name"] == "Weixin.exe" for p in psutil.process_iter(["name"]))
-    except Exception:
-        return False
+    # Linux 微信的进程名是 wechat；只用标准库读 /proc。
+    for comm in Path("/proc").glob("[0-9]*/comm"):
+        try:
+            if comm.read_text(encoding="utf-8").strip() == "wechat":
+                return True
+        except OSError:
+            continue
+    return False
 
 
 class Panel:

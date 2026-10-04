@@ -225,8 +225,7 @@ class EntryTests(unittest.TestCase):
 
     def test_panel_selects_linux_script(self):
         from moments_panel import server
-        self.assertEqual(server.POST_SCRIPT, server.PROJECT_ROOT / (
-            "post_moments_linux.py" if sys.platform == "linux" else "post_moments.py"))
+        self.assertEqual(server.POST_SCRIPT, server.PROJECT_ROOT / "post_moments_linux.py")
 
     def test_direct_subprocess_argument_error(self):
         completed = subprocess.run([sys.executable, str(Path(entry.__file__).resolve()),

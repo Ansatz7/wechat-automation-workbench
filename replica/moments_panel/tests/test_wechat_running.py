@@ -1,13 +1,11 @@
-"""「微信是否运行」的判断；Linux 只读 /proc，不连接微信。"""
+"""「微信是否运行」的判断；只读 /proc，不连接微信。"""
 
-import sys
 import unittest
 from unittest.mock import patch
 
 from moments_panel import server
 
 
-@unittest.skipUnless(sys.platform == "linux", "仅 Linux")
 class LinuxWechatRunningTests(unittest.TestCase):
     def test_true_when_a_process_is_named_wechat(self):
         with patch.object(server.Path, "glob", return_value=[server.Path("/proc/1/comm")]), \
