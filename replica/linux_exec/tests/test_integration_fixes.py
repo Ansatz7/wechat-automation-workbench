@@ -44,6 +44,20 @@ class ReportKindTests(unittest.TestCase):
         self.assertIsNone(report._kind(None))
 
 
+class AttemptStepNoneTests(unittest.TestCase):
+    def test_attempt_without_known_step_serializes_as_null(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            run_id = report.new_run_id()
+            rep = report.Report(
+                run_id=run_id, started_at=0.0, ended_at=1.0,
+                attempts=[{"step": None, "error_kind": "FailedBeforePublish",
+                           "cleanup": "ok"}],
+                journal=run_id + ".journal.jsonl")
+            path = report.write_report(Path(tmp), rep)
+            data = json.loads(path.read_text(encoding="utf-8"))
+            self.assertIsNone(data["attempts"][0]["step"])
+
+
 class TopLevelRoleTests(unittest.TestCase):
     def test_filler_popup_and_picker(self):
         root, _, _ = picker()

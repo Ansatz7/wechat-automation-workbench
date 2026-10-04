@@ -309,7 +309,7 @@ def write_report(dir, report: Report) -> Path:
                "mode": report.mode, "publish_clicked": bool(report.publish_clicked),
                "step": _step(report.step), "error": _error(report.error),
                "inputs": inputs, "windows": [_window(w) for w in report.windows],
-               "attempts": [{"step": _step(a["step"]),
+               "attempts": [{"step": None if a["step"] is None else _step(a["step"]),
                              "error_kind": _kind(a.get("error_kind")),
                              "cleanup": _cleanup(a.get("cleanup"))} for a in report.attempts],
                "journal": journal}
