@@ -16,6 +16,7 @@ node_modules/
 *.db-wal
 *.db-shm
 .wechat-desktop.lock
+replica/linux_exec/data/
 replica/moments_panel/data/
 replica/message_panel/data/
 moments_library/导出/*
