@@ -1,0 +1,104 @@
+"""设可见范围；只信编辑页读回，不把选人文字写进日志。"""
+
+from contextlib import contextmanager
+
+from .driver import (AmbiguousElement, ElementNotFound, Selector, find_windows,
+                     wait_until)
+from .report import (FailedBeforePublish, Step, TagAmbiguous, TagNotFound,
+                     UsageError)
+
+
+_ROW = Selector(role="push button", depth=10)
+_SEARCH = Selector(role="text", name="搜索", depth=4)
+_TIMEOUT = 10
+
+
+@contextmanager
+def _step(journal):
+    journal.step_start(Step.SET_VISIBILITY)
+    try:
+        yield
+    except Exception as error:
+        journal.step_end(Step.SET_VISIBILITY, False, type(error).__name__)
+        raise
+    else:
+        journal.step_end(Step.SET_VISIBILITY, True)
+
+
+def _windows(driver, moments_window, title, size):
+    return [w for w in find_windows(driver, title, moments_window.app_name, size)
+            if w.pid == moments_window.pid and w.is_on_screen]
+
+
+def _window(driver, moments_window, title, size):
+    windows = _windows(driver, moments_window, title, size)
+    if len(windows) > 1:
+        raise AmbiguousElement(matches=len(windows))
+    return windows[0] if windows else None
+
+
+def _read_row(driver, window):
+    row = driver.find(window, _ROW)
+    if row is None:
+        raise ElementNotFound(selector=_ROW, window=window, matches=0)
+    return row
+
+
+def set_visibility(driver, clock, journal, moments_window, mode, target):
+    """公开/私密先读再改，排除标签最后精确核对；不点击最终发表。"""
+    with _step(journal):
+        if (mode not in ("public", "private", "exclude")
+                or (mode == "exclude" and (not isinstance(target, str) or not target.strip()))
+                or (mode != "exclude" and target is not None)):
+            raise UsageError()
+        row = _read_row(driver, moments_window)
+        desired = {"public": "公开", "private": "私密"}.get(mode)
+        if desired is not None and row.description == desired:
+            return
+
+    with _step(journal):
+        driver.click(moments_window, _ROW)
+        dialog = wait_until(
+            lambda: _window(driver, moments_window, "wechat", (410, 485)),
+            _TIMEOUT, clock)
+
+    with _step(journal):
+        driver.click(dialog, Selector(role="radio button", name=desired or "不给谁看"))
+        if mode == "exclude":
+            picker = wait_until(
+                lambda: _window(driver, moments_window, "微信不给谁看", (770, 610)),
+                _TIMEOUT, clock)
+
+    if mode == "exclude":
+        with _step(journal):
+            if driver.set_text(picker, _SEARCH, target) != target:
+                raise FailedBeforePublish(selector=_SEARCH)
+        with _step(journal):
+            selection = Selector(role="check box", name=" " + target, name_match="prefix")
+            rows = driver.find_all(picker, selection)
+            if not rows:
+                # 内部选择器供诊断；报告序列化会丢弃动态名称。
+                raise TagNotFound(selector=selection, matches=0)
+            if len(rows) != 1:
+                raise TagAmbiguous(matches=len(rows))
+            driver.click(picker, selection)
+        with _step(journal):
+            driver.click(picker, Selector(role="push button", name="完成", depth=3))
+            wait_until(lambda: not _windows(driver, moments_window, "微信不给谁看", (770, 610)),
+                       _TIMEOUT, clock)
+
+    with _step(journal):
+        # 重新按标题与大小取弹窗，不依赖先前 id。
+        dialog = wait_until(
+            lambda: _window(driver, moments_window, "wechat", (410, 485)),
+            _TIMEOUT, clock)
+        driver.click(dialog, Selector(role="push button", name="确定", depth=2))
+        wait_until(lambda: not _windows(driver, moments_window, "wechat", (410, 485)),
+                   _TIMEOUT, clock)
+
+    with _step(journal):
+        row = _read_row(driver, moments_window)
+        matches = (row.name.strip() == "不给谁看 - 标签: " + target
+                   if mode == "exclude" else row.description == desired)
+        if not matches:
+            raise FailedBeforePublish(selector=_ROW)
