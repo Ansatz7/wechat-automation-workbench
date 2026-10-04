@@ -60,8 +60,10 @@ class AtspiReader:
         return matches[0]
 
     def _value(self, node):
-        text = self._iface(node, "text")
-        return None if text is None else text.get_text(0, -1)
+        # 真实绑定里 Accessible.get_text() 是取接口、不带参数；读文字要用 Atspi.Text 的函数形式。
+        if self._iface(node, "text") is None:
+            return None
+        return self._atspi.Text.get_text(node, 0, -1)
 
     def _snapshot(self, node, depth):
         role = node.get_role_name()
@@ -150,7 +152,7 @@ class AtspiReader:
             editable = self._iface(node, "editable_text")
             if not element.enabled or editable is None:
                 raise ActionRejected(selector=selector)
-            if not editable.set_text_contents(text):
+            if not self._atspi.EditableText.set_text_contents(node, text):
                 raise ActionRejected(selector=selector)
             value = self._value(node)
             if value is None:

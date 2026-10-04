@@ -65,23 +65,35 @@ class Node:
     def get_text_iface(self):
         return self if self.value is not None else None
 
-    def get_text(self, start, end):
-        assert (start, end) == (0, -1)
-        return self.value
+    def get_text(self):
+        # 与真实绑定一致：Accessible.get_text() 不带参数，误用会像真实环境一样报错。
+        raise TypeError("Atspi.Accessible.get_text() takes exactly 1 argument (3 given)")
 
     def get_editable_text_iface(self):
         return self if self.editable else None
 
-    def set_text_contents(self, text):
-        self.writes.append(text)
-        if self.write_ok:
-            self.value = self.transform(text)
-        return self.write_ok
+
+class _Text:
+    @staticmethod
+    def get_text(node, start, end):
+        assert (start, end) == (0, -1)
+        return node.value
+
+
+class _EditableText:
+    @staticmethod
+    def set_text_contents(node, text):
+        node.writes.append(text)
+        if node.write_ok:
+            node.value = node.transform(text)
+        return node.write_ok
 
 
 class StubAtspi:
     CoordType = SimpleNamespace(SCREEN=1)
     StateType = SimpleNamespace(ENABLED=2)
+    Text = _Text
+    EditableText = _EditableText
 
     def __init__(self, apps):
         self.desktop = Node(children=apps)
