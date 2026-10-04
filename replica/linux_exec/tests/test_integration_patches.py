@@ -57,6 +57,32 @@ class CleanupSignatureTests(unittest.TestCase):
         self.assertEqual(retry.cleanup_own_windows(driver, clock), "ok")
 
 
+class VisibilityOcclusionTests(unittest.TestCase):
+    def setUp(self):
+        self.clock = FakeClock()
+        self.driver = FakeDriver(self.clock, session_expired=False)
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.journal = Journal(Path(self.temp.name) / "j.jsonl", self.clock)
+        self.addCleanup(self.journal.close)
+
+    def test_occluded_click_raises_window_once_then_retries(self):
+        window = self.driver.open_screen("editor")
+        self.driver.fail(Selector(role="push button", depth=10), times=1)
+        visibility.set_visibility(self.driver, self.clock, self.journal, window,
+                                  "private", None)
+        self.assertEqual(self.driver.visibility, "私密")
+        self.assertEqual([c[0] for c in self.driver.calls].count("raise_window"), 1)
+
+    def test_occlusion_on_the_dialog_click_is_also_handled(self):
+        window = self.driver.open_screen("editor")
+        self.driver.fail(Selector(role="radio button", name="私密"), times=1)
+        visibility.set_visibility(self.driver, self.clock, self.journal, window,
+                                  "private", None)
+        self.assertEqual(self.driver.visibility, "私密")
+        self.assertEqual([c[0] for c in self.driver.calls].count("raise_window"), 1)
+
+
 class _Row:
     def __init__(self, name):
         self.name = name

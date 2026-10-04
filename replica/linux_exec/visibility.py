@@ -2,8 +2,8 @@
 
 from contextlib import contextmanager
 
-from .driver import (AmbiguousElement, ElementNotFound, Selector, find_windows,
-                     wait_until)
+from .driver import (AmbiguousElement, ElementNotFound, Occluded, Selector,
+                     find_windows, wait_until)
 from .report import (FailedBeforePublish, Step, TagAmbiguous, TagNotFound,
                      UsageError)
 
@@ -11,6 +11,15 @@ from .report import (FailedBeforePublish, Step, TagAmbiguous, TagNotFound,
 _ROW = Selector(role="push button", depth=10)
 _SEARCH = Selector(role="text", name="搜索", depth=4)
 _TIMEOUT = 10
+
+
+def _input(driver, window, action, *args):
+    """被遮挡时（驱动保证没发出任何输入）提到前台一次再后台重试同一动作；仅用于发表前。"""
+    try:
+        return action(window, *args)
+    except Occluded:
+        driver.raise_window(window)
+        return action(window, *args)
 
 
 @contextmanager
@@ -76,13 +85,14 @@ def set_visibility(driver, clock, journal, moments_window, mode, target):
             return
 
     with _step(journal):
-        driver.click(moments_window, _ROW)
+        _input(driver, moments_window, driver.click, _ROW)
         dialog = wait_until(
             lambda: _window(driver, moments_window, "wechat", (410, 485)),
             _TIMEOUT, clock)
 
     with _step(journal):
-        driver.click(dialog, Selector(role="radio button", name=desired or "不给谁看"))
+        _input(driver, dialog, driver.click,
+               Selector(role="radio button", name=desired or "不给谁看"))
         if mode == "exclude":
             picker = wait_until(
                 lambda: _window(driver, moments_window, "微信不给谁看", (770, 610)),
@@ -90,12 +100,13 @@ def set_visibility(driver, clock, journal, moments_window, mode, target):
 
     if mode == "exclude":
         with _step(journal):
-            if driver.set_text(picker, _SEARCH, target) != target:
+            if _input(driver, picker, driver.set_text, _SEARCH, target) != target:
                 raise FailedBeforePublish(selector=_SEARCH)
         with _step(journal):
-            driver.click(picker, pick_tag_row(driver, picker, target))
+            _input(driver, picker, driver.click, pick_tag_row(driver, picker, target))
         with _step(journal):
-            driver.click(picker, Selector(role="push button", name="完成", depth=3))
+            _input(driver, picker, driver.click,
+               Selector(role="push button", name="完成", depth=3))
             wait_until(lambda: not _windows(driver, moments_window, "微信不给谁看", (770, 610)),
                        _TIMEOUT, clock)
 
@@ -104,7 +115,8 @@ def set_visibility(driver, clock, journal, moments_window, mode, target):
         dialog = wait_until(
             lambda: _window(driver, moments_window, "wechat", (410, 485)),
             _TIMEOUT, clock)
-        driver.click(dialog, Selector(role="push button", name="确定", depth=2))
+        _input(driver, dialog, driver.click,
+               Selector(role="push button", name="确定", depth=2))
         wait_until(lambda: not _windows(driver, moments_window, "wechat", (410, 485)),
                    _TIMEOUT, clock)
 
