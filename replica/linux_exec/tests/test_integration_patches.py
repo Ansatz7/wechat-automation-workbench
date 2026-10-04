@@ -1,0 +1,100 @@
+"""集成补丁：清理判据统一、单张图写法、空树起始状态、标签行收窄。"""
+
+from pathlib import Path
+import tempfile
+import unittest
+
+from linux_exec import moments_flow as flow
+from linux_exec import retry, visibility
+from linux_exec.cli import Args
+from linux_exec.driver import Element, FakeClock, Rect, Selector
+from linux_exec.fake_driver import FakeDriver
+from linux_exec.report import (FailedBeforePublish, Journal, StartStateError,
+                               TagAmbiguous, TagNotFound)
+
+
+class FlowPatchTests(unittest.TestCase):
+    def setUp(self):
+        self.clock = FakeClock()
+        self.driver = FakeDriver(self.clock, session_expired=False)
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.journal = Journal(Path(self.temp.name) / "j.jsonl", self.clock)
+        self.addCleanup(self.journal.close)
+
+    def run_flow(self, media):
+        args = Args("虚构正文", media, "public", [])
+        return flow.run_attempt(self.driver, self.clock, self.journal, args, 0)
+
+    def test_single_image_is_written_without_quotes_and_counts_one(self):
+        result = self.run_flow([Path("/fake/image 1.png")])
+        self.assertTrue(result["image_count_matches"])
+
+    def test_single_image_readback_with_quotes_also_counts_one(self):
+        self.driver.pitfalls["basename_readback"] = True
+        result = self.run_flow([Path("/fake/a.png")])
+        self.assertTrue(result["image_count_matches"])
+
+    def test_single_image_empty_readback_fails_before_opening(self):
+        self.driver.set_dialog_readback_count(0)
+        with self.assertRaises(FailedBeforePublish):
+            self.run_flow([Path("/fake/a.png")])
+
+    def test_unreadable_moments_window_is_a_start_state_error(self):
+        window = self.driver.open_screen("moments")
+        self.driver.set_elements(window, [])
+        with self.assertRaises(StartStateError):
+            self.run_flow([Path("/fake/a.png")])
+
+
+class CleanupSignatureTests(unittest.TestCase):
+    def test_empty_feed_does_not_make_cleanup_fail(self):
+        clock = FakeClock()
+        driver = FakeDriver(clock, session_expired=False)
+        window = driver.open_screen("moments")
+        driver.set_elements(window, [
+            Element("push button", "发表", "", 5, Rect(900, 990, 40, 28), True, None)])
+        self.assertEqual(retry.cleanup_own_windows(driver, clock), "ok")
+
+
+class _Row:
+    def __init__(self, name):
+        self.name = name
+
+
+class _StubDriver:
+    def __init__(self, names):
+        self.names = names
+
+    def find_all(self, window, selector):
+        return [_Row(n) for n in self.names
+                if (n.startswith(selector.name) if selector.name_match == "prefix"
+                    else n == selector.name)]
+
+
+class PickTagRowTests(unittest.TestCase):
+    def test_single_row_uses_prefix_selector(self):
+        picked = visibility.pick_tag_row(_StubDriver([" 标签 4人、成员"]), None, "标签")
+        self.assertEqual(picked.name, " 标签")
+
+    def test_longer_tag_sharing_the_prefix_is_narrowed_by_trailing_space(self):
+        picked = visibility.pick_tag_row(
+            _StubDriver([" 标签 4人、成员", " 标签2 1人、别人"]), None, "标签")
+        self.assertEqual(picked.name, " 标签 ")
+
+    def test_no_row_is_tag_not_found(self):
+        with self.assertRaises(TagNotFound):
+            visibility.pick_tag_row(_StubDriver([" 别的 1人"]), None, "标签")
+
+    def test_still_ambiguous_after_narrowing(self):
+        with self.assertRaises(TagAmbiguous):
+            visibility.pick_tag_row(
+                _StubDriver([" 标签 4人", " 标签 2人"]), None, "标签")
+
+    def test_two_rows_none_exact_is_ambiguous(self):
+        with self.assertRaises(TagAmbiguous):
+            visibility.pick_tag_row(_StubDriver([" 标签1 4人", " 标签2 2人"]), None, "标签")
+
+
+if __name__ == "__main__":
+    unittest.main()

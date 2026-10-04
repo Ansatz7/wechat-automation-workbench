@@ -140,16 +140,26 @@ def run_attempt(driver, clock, journal, args, started_at) -> dict:
     with _step(journal, Step.CHECK_EDITOR):
         if _editor(driver, window):
             raise StartStateError()
+        # 朋友圈窗口自己范围内读不到顶栏入口（空树或不在动态列表）：不硬点，报起始状态错误。
+        if len(driver.find_all(window, TOOLBAR)) != 1:
+            raise StartStateError()
 
     with _step(journal, Step.SELECT_IMAGES):
         _input(driver, window, driver.click, TOOLBAR)
         dialog = wait_until(lambda: _window(driver, main.pid, "选择文件"), 8, clock)
         dialog = _place(driver, journal, main, dialog)
-        # 单张也加引号，使张数核对有同一条规则；不比较目录部分。
-        paths = " ".join(f'"{path}"' for path in args.media)
+        # 与 Windows 版一致：单张写完整路径（不加引号），多张写带引号、空格分隔的绝对路径。
+        # 实测读回只剩文件名，多张时是带引号的文件名串；不比较目录部分。
+        if len(args.media) == 1:
+            paths = str(args.media[0])
+        else:
+            paths = " ".join(f'"{path}"' for path in args.media)
         readback = _input(driver, dialog, driver.set_text,
                           Selector(role="text", name="文件名称：", depth=1), paths)
-        image_count_matches = len(re.findall(r'"[^"\r\n]+"', readback)) == len(args.media)
+        count = len(re.findall(r'"[^"\r\n]+"', readback))
+        if count == 0 and len(args.media) == 1 and readback.strip() == args.media[0].name:
+            count = 1
+        image_count_matches = count == len(args.media)
         if not image_count_matches:
             raise FailedBeforePublish()
         _input(driver, dialog, driver.click,

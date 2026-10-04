@@ -189,7 +189,9 @@ def cleanup_own_windows(driver, clock) -> str:
                 return True  # 尚未打开朋友圈就失败。
             return (driver.find(current, cancel_editor) is None
                     and driver.find(current, Selector(role="text", depth=13)) is None
-                    and bool(driver.find_all(current, Selector(role="list item", depth=7))))
+                    # 与 moments_flow._confirmed 同一判据：顶栏「发表」回来；不要求动态列表非空。
+                    and len(driver.find_all(current, Selector(role="push button",
+                                                              name="发表", depth=5))) == 1)
         wait(restored, min(clock.now() + 8, deadline))
         return "ok"
     except Exception:

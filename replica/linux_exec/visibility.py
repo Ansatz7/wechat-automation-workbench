@@ -44,6 +44,25 @@ def _read_row(driver, window):
     return row
 
 
+def pick_tag_row(driver, picker, target):
+    """返回点击该标签行用的选择器；0 行抛 TagNotFound，无法收窄到恰好一行抛 TagAmbiguous。
+
+    真实行名形如「 标签名 N人、成员…」，所以先按「空格加标签名」前缀找；
+    多于一行（另有名字以它开头的标签）时，再收窄到「空格加标签名加空格」。
+    """
+    selection = Selector(role="check box", name=" " + target, name_match="prefix")
+    rows = driver.find_all(picker, selection)
+    if not rows:
+        # 内部选择器供诊断；报告序列化会丢弃动态名称。
+        raise TagNotFound(selector=selection, matches=0)
+    if len(rows) == 1:
+        return selection
+    strict = Selector(role="check box", name=" " + target + " ", name_match="prefix")
+    if len(driver.find_all(picker, strict)) != 1:
+        raise TagAmbiguous(matches=len(rows))
+    return strict
+
+
 def set_visibility(driver, clock, journal, moments_window, mode, target):
     """公开/私密先读再改，排除标签最后精确核对；不点击最终发表。"""
     with _step(journal):
@@ -74,14 +93,7 @@ def set_visibility(driver, clock, journal, moments_window, mode, target):
             if driver.set_text(picker, _SEARCH, target) != target:
                 raise FailedBeforePublish(selector=_SEARCH)
         with _step(journal):
-            selection = Selector(role="check box", name=" " + target, name_match="prefix")
-            rows = driver.find_all(picker, selection)
-            if not rows:
-                # 内部选择器供诊断；报告序列化会丢弃动态名称。
-                raise TagNotFound(selector=selection, matches=0)
-            if len(rows) != 1:
-                raise TagAmbiguous(matches=len(rows))
-            driver.click(picker, selection)
+            driver.click(picker, pick_tag_row(driver, picker, target))
         with _step(journal):
             driver.click(picker, Selector(role="push button", name="完成", depth=3))
             wait_until(lambda: not _windows(driver, moments_window, "微信不给谁看", (770, 610)),
