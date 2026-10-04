@@ -28,7 +28,8 @@ def _failure(directory, run_id, started_at, clock, journal, args, driver,
     if isinstance(error, lock.LockBusy):
         step = report.Step.LOCK
     windows = []
-    if driver is not None:
+    # 发表意图一旦落盘（退出码 30），之后绝不再调用任何驱动方法，窗口列表留空。
+    if driver is not None and not journal.publish_clicked:
         try:
             windows = driver.list_windows()
         except Exception:

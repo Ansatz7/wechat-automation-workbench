@@ -126,6 +126,23 @@ class EntryTests(unittest.TestCase):
         self.assertTrue(line.startswith("起始状态错误·取锁·微信正被进程"))
         self.assertEqual(line.count("起始状态错误"), 1)
 
+    def test_no_driver_call_while_writing_report_after_publish_click(self):
+        self.driver.editor_stays_open_after_publish(300)
+        before = []
+
+        original = report.write_report
+
+        def spy(directory, rep):
+            before.append(len(self.driver.calls))
+            return original(directory, rep)
+
+        with patch.object(report, "write_report", side_effect=spy):
+            payload = self.failure(30)
+        self.assertTrue(payload["publish_clicked"])
+        self.assertEqual(payload["windows"], [])
+        # 写报告和打印那句话期间驱动调用数不再增加。
+        self.assertEqual(before[0], len(self.driver.calls))
+
     def test_start_state_no_retry(self):
         self.driver = FakeDriver(self.clock, session_expired=False)
         self.driver.open_screen("editor")
