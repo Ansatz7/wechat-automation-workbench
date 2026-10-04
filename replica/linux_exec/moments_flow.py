@@ -1,0 +1,209 @@
+"""一次朋友圈尝试；重试、清理与入口输出由调用方负责。"""
+
+from contextlib import contextmanager
+from dataclasses import replace
+from importlib import import_module
+import re
+
+from .driver import Occluded, Selector, wait_until, windows_intersect
+from .report import (FailedBeforePublish, PlacementFailed, StartStateError,
+                     Step, UncertainAfterPublish)
+
+
+TEXT = Selector(role="text", depth=13)
+VISIBILITY = Selector(role="push button", depth=10)
+PUBLISH = Selector(role="push button", name="发表", depth=8)
+CANCEL = Selector(role="push button", name="取消", depth=8)
+TOOLBAR = Selector(role="push button", name="发表", depth=5)
+EDITOR = (TEXT, VISIBILITY, PUBLISH, CANCEL)
+
+
+@contextmanager
+def _step(journal, step):
+    journal.step_start(step)
+    try:
+        yield
+    except Exception as error:
+        journal.step_end(step, False, type(error))
+        raise
+    else:
+        journal.step_end(step, True)
+
+
+def _input(driver, window, action, *args):
+    # 仅发表前允许一次提窗；发表意图落盘后不再使用此函数。
+    try:
+        return action(window, *args)
+    except Occluded:
+        driver.raise_window(window)
+        return action(window, *args)
+
+
+def _windows(driver, pid, title):
+    return [w for w in driver.list_windows()
+            if w.pid == pid and w.app_name == "wechat" and w.title == title
+            and w.is_on_screen]
+
+
+def _window(driver, pid, title):
+    matches = _windows(driver, pid, title)
+    if len(matches) > 1:
+        raise FailedBeforePublish(matches=len(matches))
+    return matches[0] if matches else None
+
+
+def _place(driver, journal, main, window):
+    with _step(journal, Step.PLACE_WINDOW):
+        if not windows_intersect(main.bounds, window.bounds):
+            bounds = driver.set_window_frame(window, main.bounds.x, main.bounds.y,
+                                             window.bounds.w, window.bounds.h)
+            if not windows_intersect(main.bounds, bounds):
+                raise PlacementFailed(window=window)
+            window = replace(window, bounds=bounds)
+        return window
+
+
+def _editor(driver, window):
+    # 标签选择后名称改变，因此可见范围行只按角色和深度找。
+    return all(driver.find_all(window, selector) for selector in EDITOR)
+
+
+def _visibility_matches(driver, window, mode, target):
+    rows = driver.find_all(window, VISIBILITY)
+    if len(rows) != 1:
+        return False
+    row = rows[0]
+    if mode in ("public", "private"):
+        return row.description == {"public": "公开", "private": "私密"}[mode]
+    return (mode == "exclude" and target is not None
+            and row.name.strip() == "不给谁看 - 标签: " + target)
+
+
+def _guard(driver, window):
+    groups = [driver.find_all(window, selector) for selector in EDITOR]
+    if any(len(group) != 1 for group in groups):
+        raise FailedBeforePublish(selector=PUBLISH)
+    publish, cancel = groups[2][0], groups[3][0]
+    a, b, bounds = publish.frame, cancel.frame, window.bounds
+
+    def lower_half(frame):
+        return (frame is not None and frame.w > 0 and frame.h > 0
+                and bounds.x <= frame.x and frame.x + frame.w <= bounds.x + bounds.w
+                and bounds.y + bounds.h / 2 <= frame.y
+                and frame.y + frame.h <= bounds.y + bounds.h)
+
+    if (not publish.enabled or not cancel.enabled
+            or not lower_half(a) or not lower_half(b)
+            or a.y != b.y
+            or not (a.x + a.w <= b.x or b.x + b.w <= a.x)):
+        raise FailedBeforePublish(selector=PUBLISH)
+
+
+def _confirmed(driver, pid, window_id):
+    windows = _windows(driver, pid, "朋友圈")
+    if len(windows) != 1 or windows[0].window_id != window_id:
+        return False
+    window = windows[0]
+    # 不把半残的编辑页或空树误当成功；动态列表的顶栏入口必须回来。
+    if any(driver.find_all(window, selector) for selector in EDITOR):
+        return False
+    return len(driver.find_all(window, TOOLBAR)) == 1
+
+
+def run_attempt(driver, clock, journal, args, started_at) -> dict:
+    with _step(journal, Step.FIND_MAIN_WINDOW):
+        windows = driver.list_windows()
+        mains = [w for w in windows if w.app_name == "wechat" and w.title == "微信"
+                 and w.is_on_screen and w.pid > 0]
+        if len(mains) != 1:
+            raise StartStateError(matches=len(mains))
+        main = mains[0]
+
+    with _step(journal, Step.CHECK_RESIDUAL_WINDOWS):
+        windows = driver.list_windows()
+        own = [w for w in windows if w.pid == main.pid]
+        moments = [w for w in own if w.app_name == "wechat" and w.title == "朋友圈"
+                   and w.is_on_screen]
+        allowed = {main.window_id, *(w.window_id for w in moments)}
+        if len(moments) > 1 or any(w.window_id not in allowed for w in own):
+            raise StartStateError()
+
+    with _step(journal, Step.OPEN_MOMENTS):
+        if moments:
+            window = moments[0]
+        else:
+            _input(driver, main, driver.click,
+                   Selector(role="push button", name="朋友圈", depth=5))
+            window = wait_until(lambda: _window(driver, main.pid, "朋友圈"), 8, clock)
+            window = _place(driver, journal, main, window)
+
+    with _step(journal, Step.CHECK_EDITOR):
+        if _editor(driver, window):
+            raise StartStateError()
+
+    with _step(journal, Step.SELECT_IMAGES):
+        _input(driver, window, driver.click, TOOLBAR)
+        dialog = wait_until(lambda: _window(driver, main.pid, "选择文件"), 8, clock)
+        dialog = _place(driver, journal, main, dialog)
+        # 单张也加引号，使张数核对有同一条规则；不比较目录部分。
+        paths = " ".join(f'"{path}"' for path in args.media)
+        readback = _input(driver, dialog, driver.set_text,
+                          Selector(role="text", name="文件名称：", depth=1), paths)
+        image_count_matches = len(re.findall(r'"[^"\r\n]+"', readback)) == len(args.media)
+        if not image_count_matches:
+            raise FailedBeforePublish()
+        _input(driver, dialog, driver.click,
+               Selector(role="push button", name="打开", depth=2))
+
+        def editor_ready():
+            return (not _windows(driver, main.pid, "选择文件") and _editor(driver, window))
+
+        wait_until(editor_ready, 12, clock)
+
+    with _step(journal, Step.WRITE_TEXT):
+        readback = _input(driver, window, driver.set_text, TEXT, args.text)
+        text_matches = readback == args.text
+        if not text_matches:
+            raise FailedBeforePublish(selector=TEXT)
+
+    target = args.targets[0][1] if args.targets else None
+    with _step(journal, Step.SET_VISIBILITY):
+        visibility = import_module(".visibility", __package__)
+        visibility.set_visibility(driver, clock, journal, window, args.visibility, target)
+
+    with _step(journal, Step.VERIFY):
+        texts = driver.find_all(window, TEXT)
+        text_matches = len(texts) == 1 and texts[0].value == args.text
+        visibility_matches = _visibility_matches(driver, window, args.visibility, target)
+        if not (text_matches and image_count_matches and visibility_matches
+                and _editor(driver, window)):
+            raise FailedBeforePublish()
+        result = dict(published=False, text_matches=text_matches,
+                      image_count_matches=image_count_matches,
+                      visibility_matches=visibility_matches)
+
+    if not args.publish:
+        return result
+
+    with _step(journal, Step.PUBLISH):
+        _guard(driver, window)
+        journal.about_to_click()
+        try:
+            driver.click(window, PUBLISH)
+            journal.click_returned()
+        except Exception:
+            # 动作是否落地无法保证，绝不再提窗、重试或清理。
+            raise UncertainAfterPublish() from None
+        clicked_at = clock.now()
+
+    with _step(journal, Step.CONFIRM_PUBLISH):
+        deadline = min(clicked_at + 45, started_at + 170)
+        try:
+            if clock.now() >= deadline:
+                raise UncertainAfterPublish()
+            wait_until(lambda: _confirmed(driver, main.pid, window.window_id),
+                       deadline - clock.now(), clock)
+        except Exception:
+            raise UncertainAfterPublish() from None
+        result["published"] = True
+    return result
