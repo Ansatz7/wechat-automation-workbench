@@ -25,7 +25,8 @@ class FakeDriver:
         self.clock = clock
         self.pitfalls = dict.fromkeys(("session_expired", "duplicate_publish",
                                      "far_dialog", "frame_offset", "basename_readback",
-                                     "dynamic_ids", "delayed_changes", "thumbnails_hidden"), True)
+                                     "dynamic_ids", "delayed_changes", "thumbnails_hidden",
+                                     "clip_row"), True)
         if set(pitfalls) - self.pitfalls.keys():
             raise ValueError("假驱动开关无效")
         self.pitfalls.update(pitfalls)
@@ -57,6 +58,7 @@ class FakeDriver:
         self._selected_tag = None
         self._picker_saved_tag = None
         self.published_count = 0
+        self.scroll_offset = 0
         self.open_screen("main")
 
     def open_screen(self, screen):
@@ -188,7 +190,8 @@ class FakeDriver:
             tag=self.tag, search=self.search, rows=self._row_count, tab=self.tab,
             picker_mode=self.picker_mode, image_count=self.image_count,
             duplicate_publish=self.pitfalls["duplicate_publish"],
-            thumbnails_hidden=self.pitfalls["thumbnails_hidden"])
+            thumbnails_hidden=self.pitfalls["thumbnails_hidden"],
+            scroll_offset=self.scroll_offset, clip_row=self.pitfalls["clip_row"])
 
     def _all(self, window, selector):
         return [e for e in self._elements(window) if self._matches(e, selector)]
@@ -236,6 +239,10 @@ class FakeDriver:
             elif name == "取消":
                 self._later(lambda: self.open_screen("confirm"))
             elif element.depth == 10:
+                bar = next((e for e in self._elements(window)
+                            if e.name == "发表" and e.depth == 8), None)
+                if bar and element.frame.y + element.frame.h > bar.frame.y:
+                    return None  # 行被挤到操作条下方：点了没有任何反应（实测）
                 self._choice = self.visibility
                 self._selected_tag = self.tag
                 self._later(lambda: self.open_screen("visibility"))
@@ -244,6 +251,7 @@ class FakeDriver:
                 def enter_editor():
                     self.remove_window(window)
                     self.editor_open = True
+                    self.scroll_offset = 0
                 self._later(enter_editor)
             elif name == "取消":
                 self._later(lambda: self.remove_window(window))
@@ -336,6 +344,15 @@ class FakeDriver:
                 replace(e, frame=replace(e.frame, x=e.frame.x + dx, y=e.frame.y + dy))
                 if e.frame else e for e in self._overrides[window.window_id]]
         return bounds
+
+    def scroll(self, window, selector, direction="down", amount=3):
+        self._before("scroll", window, selector, input_action=True)
+        self._unique(window, selector)
+        if direction not in ("down", "up") or amount < 1:
+            raise ActionRejected(window=window, selector=selector)
+        step = fake_screens.SCROLL_STEP * amount * (1 if direction == "down" else -1)
+        self.scroll_offset = max(0, self.scroll_offset + step)
+        return None
 
     def raise_window(self, window):
         self._before("raise_window", window)

@@ -4,8 +4,8 @@ from contextlib import contextmanager
 
 from .driver import (AmbiguousElement, ElementNotFound, Occluded, Selector,
                      find_windows, wait_until)
-from .report import (FailedBeforePublish, Step, TagAmbiguous, TagNotFound,
-                     UsageError)
+from .report import (FailedBeforePublish, PlacementFailed, Step, TagAmbiguous,
+                     TagNotFound, UsageError)
 
 
 _ROW = Selector(role="push button", depth=10)
@@ -72,6 +72,23 @@ def pick_tag_row(driver, picker, target):
     return strict
 
 
+_PUBLISH = Selector(role="push button", name="发表", depth=8)
+_GRID = Selector(role="list", depth=11)
+
+
+def _reveal_row(driver, moments_window):
+    """9 张图时编辑页卡片放不下，「谁可以看」一行被挤到操作条下方：点它没有任何反应。
+    先在卡片里（缩略图网格中心）向下滚动，直到它回到「发表」操作条上方。"""
+    for _ in range(10):
+        row = driver.find(moments_window, _ROW)
+        bar = driver.find(moments_window, _PUBLISH)
+        if (row is None or bar is None or row.frame is None or bar.frame is None
+                or row.frame.y + row.frame.h <= bar.frame.y):
+            return
+        driver.scroll(moments_window, _GRID, "down", 3)
+    raise PlacementFailed(selector=_ROW)
+
+
 def set_visibility(driver, clock, journal, moments_window, mode, target):
     """公开/私密先读再改，排除标签最后精确核对；不点击最终发表。"""
     with _step(journal):
@@ -85,6 +102,7 @@ def set_visibility(driver, clock, journal, moments_window, mode, target):
             return
 
     with _step(journal):
+        _reveal_row(driver, moments_window)
         _input(driver, moments_window, driver.click, _ROW)
         dialog = wait_until(
             lambda: _window(driver, moments_window, "wechat", (410, 485)),

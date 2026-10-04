@@ -240,6 +240,20 @@ class CuaDriver:
     def raise_window(self, window):
         self._call('bring_to_front', self._window_args(window))
 
+    def scroll(self, window, selector, direction='down', amount=3):
+        bounds, element, _, _ = self._unique(window, selector)
+        frame = element.frame
+        if frame is None or direction not in ('down', 'up') or amount < 1:
+            raise ActionRejected()
+        # 坐标滚动需要带截图的快照；在控件中心滚动，不声称成功。
+        self._state(window, screenshot=True)
+        self._call('scroll', {**self._window_args(window), 'direction': direction,
+                              'amount': int(amount), 'by': 'line',
+                              'x': frame.x + frame.w // 2 - bounds.x,
+                              'y': frame.y + frame.h // 2 - bounds.y,
+                              'delivery_mode': 'background'})
+        return None
+
     def press_key(self, window, key):
         self._call('press_key', {**self._window_args(window), 'key': key,
                                  'delivery_mode': 'background'})

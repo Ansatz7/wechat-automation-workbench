@@ -19,10 +19,16 @@ WINDOWS = {
 }
 
 
+CLIP_IMAGES = 7       # 实测：9 张图时编辑页卡片放不下，「谁可以看」一行被挤到操作条下方
+CLIP_EXTRA = 150      # 被挤出的距离；每滚一行上移 SCROLL_STEP，直到回到原位
+SCROLL_STEP = 35
+
+
 def elements(screen, bounds, *, editor=False, text="", file_text="",
              visibility="公开", tag=None, search="", rows=1,
              picker_mode="不给谁看", tab="标签", image_count=1,
-             duplicate_publish=True, thumbnails_hidden=True):
+             duplicate_publish=True, thumbnails_hidden=True,
+             scroll_offset=0, clip_row=True):
     """每次生成新快照，不向流程暴露可点击句柄。"""
     result = []
 
@@ -47,7 +53,9 @@ def elements(screen, bounds, *, editor=False, text="", file_text="",
                     add("list item", "虚构缩略图", 12, 40 + n % 3 * 70,
                         100 + text_height + n // 3 * 100, 60, 60)
             label = f"{visibility} - 标签: {tag} " if tag else "谁可以看  "
-            add("push button", label, 10, 40, 110 + text_height + grid_height,
+            clip = (max(0, CLIP_EXTRA - scroll_offset)
+                    if clip_row and image_count >= CLIP_IMAGES else 0)
+            add("push button", label, 10, 40, 110 + text_height + grid_height + clip,
                 bounds.w - 80, 72 if tag else 54, "" if tag else visibility)
             add("push button", "发表", 8, 103, bounds.h - 104, 112, 30)
             add("push button", "取消", 8, 223, bounds.h - 104, 112, 30)
