@@ -80,7 +80,7 @@ class MomentsFlowTests(unittest.TestCase):
         events = [json.loads(line) for line in self.log.read_text().splitlines()]
         starts = [event["step"] for event in events if event["event"] == "step_start"]
         ends = [event["step"] for event in events if event["event"] == "step_end"]
-        self.assertEqual(starts.count(Step.PLACE_WINDOW.value), 2)
+        self.assertEqual(starts.count(Step.PLACE_WINDOW.value), 3)  # 朋友圈放置、拉高、选图框放置
         self.assertEqual(sorted(starts), sorted(ends))
         for step in (Step.FIND_MAIN_WINDOW, Step.CHECK_RESIDUAL_WINDOWS, Step.OPEN_MOMENTS,
                      Step.CHECK_EDITOR, Step.SELECT_IMAGES, Step.WRITE_TEXT,
@@ -367,7 +367,7 @@ class MomentsFlowTests(unittest.TestCase):
     def test_placement_accepts_titlebar_offset(self):
         self.run_flow()
         frames = [c for c in self.driver.calls if c[0] == "set_window_frame"]
-        self.assertEqual(len(frames), 1)  # 朋友圈已相交，只有选图框需搬。
+        self.assertEqual(len(frames), 2)  # 朋友圈窗口拉高一次，选图框搬一次；朋友圈与主窗口已相交不用搬位。
 
     def test_placement_still_nonintersecting_rejects(self):
         with patch.object(self.driver, "set_window_frame", return_value=Rect(5000, 5000, 608, 415)):

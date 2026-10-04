@@ -63,6 +63,23 @@ def _place(driver, journal, main, window):
         return window
 
 
+# 朋友圈窗口默认可能只有 440×560（重启后的微信）：9 张图的缩略图会把「谁可以看」一行挤到窗口外，
+# cua-driver 点不到（element_bounds_unavailable）。打开后先把它拉高。
+MIN_MOMENTS_HEIGHT = 760
+MIN_USABLE_HEIGHT = 700
+
+
+def _ensure_height(driver, journal, window):
+    if window.bounds.h >= MIN_MOMENTS_HEIGHT:
+        return window
+    with _step(journal, Step.PLACE_WINDOW):
+        bounds = driver.set_window_frame(window, window.bounds.x, window.bounds.y,
+                                         window.bounds.w, MIN_MOMENTS_HEIGHT)
+        if bounds.h < MIN_USABLE_HEIGHT:
+            raise PlacementFailed(window=window)
+        return replace(window, bounds=bounds)
+
+
 def _editor(driver, window):
     # 标签选择后名称改变，因此可见范围行只按角色和深度找。
     return all(driver.find_all(window, selector) for selector in EDITOR)
@@ -136,6 +153,7 @@ def run_attempt(driver, clock, journal, args, started_at) -> dict:
                    Selector(role="push button", name="朋友圈", depth=5))
             window = wait_until(lambda: _window(driver, main.pid, "朋友圈"), 8, clock)
             window = _place(driver, journal, main, window)
+        window = _ensure_height(driver, journal, window)
 
     with _step(journal, Step.CHECK_EDITOR):
         if _editor(driver, window):

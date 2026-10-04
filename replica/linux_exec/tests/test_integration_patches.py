@@ -9,7 +9,8 @@ from linux_exec import retry, visibility
 from linux_exec.cli import Args
 from linux_exec.driver import Element, FakeClock, Rect, Selector
 from linux_exec.fake_driver import FakeDriver
-from linux_exec.report import (FailedBeforePublish, Journal, StartStateError,
+from linux_exec.report import (FailedBeforePublish, Journal, PlacementFailed,
+                               StartStateError,
                                TagAmbiguous, TagNotFound)
 
 
@@ -45,6 +46,46 @@ class FlowPatchTests(unittest.TestCase):
         self.driver.set_elements(window, [])
         with self.assertRaises(StartStateError):
             self.run_flow([Path("/fake/a.png")])
+
+
+class MomentsHeightTests(unittest.TestCase):
+    def setUp(self):
+        self.clock = FakeClock()
+        self.driver = FakeDriver(self.clock, session_expired=False)
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.journal = Journal(Path(self.temp.name) / "j.jsonl", self.clock)
+        self.addCleanup(self.journal.close)
+        self.args = Args("虚构正文", [Path("/fake/a.png")], "public", [])
+
+    def moments(self):
+        return next(w for w in self.driver.list_windows() if w.title == "朋友圈")
+
+    def test_short_moments_window_is_resized_before_the_editor(self):
+        self.assertLess(self.driver.open_screen("moments").bounds.h, flow.MIN_MOMENTS_HEIGHT)
+        flow.run_attempt(self.driver, self.clock, self.journal, self.args, 0)
+        self.assertGreaterEqual(self.moments().bounds.h, flow.MIN_MOMENTS_HEIGHT)
+
+    def test_tall_enough_window_is_left_alone(self):
+        window = self.driver.open_screen("moments")
+        self.driver.set_window_frame(window, window.bounds.x, window.bounds.y,
+                                     window.bounds.w, 900)
+        before = [c for c in self.driver.calls if c[0] == "set_window_frame"]
+        flow.run_attempt(self.driver, self.clock, self.journal, self.args, 0)
+        frames = [c for c in self.driver.calls if c[0] == "set_window_frame"]
+        # 只剩选择文件窗口那一次搬位，没有再拉高朋友圈窗口。
+        self.assertEqual(len(frames) - len(before), 1)
+
+    def test_window_that_cannot_grow_is_a_placement_failure(self):
+        self.driver.open_screen("moments")
+        with patch_set_frame(self.driver, Rect(740, 971, 440, 560)):
+            with self.assertRaises(PlacementFailed):
+                flow.run_attempt(self.driver, self.clock, self.journal, self.args, 0)
+
+
+def patch_set_frame(driver, rect):
+    from unittest.mock import patch
+    return patch.object(driver, "set_window_frame", return_value=rect)
 
 
 class CleanupSignatureTests(unittest.TestCase):
