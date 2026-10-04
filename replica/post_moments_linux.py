@@ -50,8 +50,13 @@ def _failure(directory, run_id, started_at, clock, journal, args, driver,
     except Exception:
         # 报告写失败也必须保留退出分类和一句人话，绝不透传底层异常。
         pass
-    reason = (str(error) if isinstance(error, (report.FlowError, DriverError, lock.LockBusy))
-              else "执行层发生未预料异常")
+    if isinstance(error, lock.LockBusy):
+        # LockBusy 的信息自带状态前缀，stderr 那句话要避免重复。
+        reason = f"微信正被进程 {error.pid}（{error.script}）占用，等待 {error.wait:g} 秒仍未释放"
+    elif isinstance(error, (report.FlowError, DriverError)):
+        reason = str(error)
+    else:
+        reason = "执行层发生未预料异常"
     print(report.format_stderr_line(outcome, step, reason, path), file=sys.stderr)
 
 

@@ -118,6 +118,14 @@ class EntryTests(unittest.TestCase):
         self.assertEqual(payload["attempts"], [])
         self.assertEqual(self.driver.calls, [])
 
+    def test_busy_lock_stderr_line_has_no_duplicate_prefix(self):
+        with self.real_lock(self.lock_path, clock=self.clock, script_name="fake_owner.py"):
+            code, stdout, stderr = self.invoke()
+        self.assertEqual((code, stdout), (10, ""))
+        line = stderr.splitlines()[-1]
+        self.assertTrue(line.startswith("起始状态错误·取锁·微信正被进程"))
+        self.assertEqual(line.count("起始状态错误"), 1)
+
     def test_start_state_no_retry(self):
         self.driver = FakeDriver(self.clock, session_expired=False)
         self.driver.open_screen("editor")
