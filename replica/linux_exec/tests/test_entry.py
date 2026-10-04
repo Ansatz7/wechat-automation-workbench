@@ -96,6 +96,17 @@ class EntryTests(unittest.TestCase):
         with self.real_lock(self.lock_path, wait=0, clock=self.clock):
             pass
 
+    def test_driver_close_is_called_on_success_and_on_failure(self):
+        for argv, expected in ((None, 0), (["--unknown"], 2)):
+            with self.subTest(expected=expected):
+                driver = FakeDriver(self.clock)
+                driver.close = lambda: closed.append(1)
+                closed = []
+                self.invoke(argv=argv, factory=lambda clock: driver)
+                self.assertEqual(closed, [1] if expected == 0 else [])
+        self.driver.close = lambda: (_ for _ in ()).throw(RuntimeError("boom"))
+        self.assertEqual(self.invoke()[0], 0)  # 关闭失败不影响结果
+
     def test_preview_keeps_editor(self):
         code, stdout, stderr = self.invoke(argv=self.argv[:-1])
         self.assertEqual((code, stderr), (0, ""))

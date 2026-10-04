@@ -50,6 +50,18 @@ class StubAtspi:
         return '读回不同值'
 
 
+class CloseTests(unittest.TestCase):
+    def test_close_ends_every_used_session_and_swallows_failures(self):
+        driver = CuaDriver(FakeClock(), session_label='first')
+        driver.used_labels.append('second')
+        with patch('linux_exec.cua_driver.subprocess.run',
+                   side_effect=[OSError('x'), None]) as run:
+            driver.close()
+        sessions = [json.loads(c.args[0][2])['session'] for c in run.call_args_list]
+        self.assertEqual(sessions, ['first', 'second'])
+        self.assertTrue(all(c.args[0][1] == 'end_session' for c in run.call_args_list))
+
+
 class CuaDriverTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()

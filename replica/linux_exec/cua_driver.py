@@ -47,8 +47,23 @@ class CuaDriver:
     def __init__(self, clock, session_label=None, atspi=None, executable='cua-driver'):
         self.clock = clock
         self.session_label = session_label or self._new_session()
+        self.used_labels = [self.session_label]
         self.atspi = atspi
         self.executable = executable
+
+    def close(self):
+        """结束本次用过的所有 cua 会话。
+
+        X11 上每个会话第一次后台点击/按键会让守护进程新建一对 XInput 主设备（虚拟指针和键盘），
+        会话不结束就一直留着（空闲 30 分钟才回收），多了会让 Chromium 内核软件收不到物理键盘。
+        尽力而为：失败不影响发布结果。
+        """
+        for label in self.used_labels:
+            try:
+                subprocess.run([self.executable, 'end_session', json.dumps({'session': label})],
+                               capture_output=True, text=True, timeout=5)
+            except Exception:
+                pass
 
     @staticmethod
     def _new_session():
@@ -96,6 +111,7 @@ class CuaDriver:
                 lowered = detail.lower()
                 if 'session has ended' in lowered:
                     self.session_label = self._new_session()
+                    self.used_labels.append(self.session_label)
                     if attempt == 0:
                         continue
                     raise DriverUnavailable() from None

@@ -115,6 +115,12 @@ def main(argv, driver_factory=default_driver_factory, clock=None) -> int:
             _failure(directory, run_id, started_at, clock, journal, args,
                      driver, attempts, code, error)
     finally:
+        close = getattr(driver, "close", None)
+        if close is not None:
+            try:
+                close()  # 结束 cua 会话，释放它在 X 上建的虚拟键盘/指针。
+            except Exception:
+                pass
         if journal is not None:
             try:
                 journal.close()
