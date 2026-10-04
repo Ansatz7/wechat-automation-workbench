@@ -27,19 +27,25 @@ def _last_step(journal, error=None):
         return Step(error.step)
     except (AttributeError, TypeError, ValueError):
         pass
-    step = None
+    # 失败的步骤优先：嵌套步骤（如选图里的放置窗口）正常结束后，最后一个 step_start
+    # 不是出错的那一步。
+    started = failed = None
     try:
         with journal.path.open(encoding="utf-8") as source:
             for line in source:
                 try:
                     record = json.loads(line)
-                    if record.get("event") == "step_start":
-                        step = Step(record.get("step"))
+                    if record.get("event") == "attempt_start":
+                        started = failed = None
+                    elif record.get("event") == "step_start":
+                        started = Step(record.get("step"))
+                    elif record.get("event") == "step_end" and record.get("ok") is False:
+                        failed = Step(record.get("step"))
                 except (ValueError, TypeError, AttributeError):
                     continue
     except (OSError, AttributeError):
         pass
-    return step
+    return failed or started
 
 
 def run_with_retries(driver, clock, journal, run_attempt, cleanup,

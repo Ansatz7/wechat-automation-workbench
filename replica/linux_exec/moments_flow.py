@@ -175,7 +175,9 @@ def run_attempt(driver, clock, journal, args, started_at) -> dict:
         readback = _input(driver, dialog, driver.set_text,
                           Selector(role="text", name="文件名称：", depth=1), paths)
         count = len(re.findall(r'"[^"\r\n]+"', readback))
-        if count == 0 and len(args.media) == 1 and readback.strip() == args.media[0].name:
+        # 单张：读回可能只剩文件名，也可能是完整路径（取决于对话框当前目录），按文件名比较。
+        if count == 0 and len(args.media) == 1 and \
+                readback.strip().replace("\\", "/").rsplit("/", 1)[-1] == args.media[0].name:
             count = 1
         image_count_matches = count == len(args.media)
         if not image_count_matches:

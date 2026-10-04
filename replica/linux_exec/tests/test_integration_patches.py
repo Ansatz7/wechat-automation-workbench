@@ -36,6 +36,11 @@ class FlowPatchTests(unittest.TestCase):
         result = self.run_flow([Path("/fake/a.png")])
         self.assertTrue(result["image_count_matches"])
 
+    def test_single_image_full_path_readback_counts_one(self):
+        self.driver.pitfalls["basename_readback"] = False
+        result = self.run_flow([Path("/fake/a.png")])
+        self.assertTrue(result["image_count_matches"])
+
     def test_single_image_empty_readback_fails_before_opening(self):
         self.driver.set_dialog_readback_count(0)
         with self.assertRaises(FailedBeforePublish):

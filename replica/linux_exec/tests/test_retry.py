@@ -31,6 +31,18 @@ class RetryTests(unittest.TestCase):
     def events(self):
         return [json.loads(line) for line in self.journal.path.read_text().splitlines()]
 
+    def test_failure_is_attributed_to_the_failed_step_not_a_finished_nested_one(self):
+        journal = self.journal
+
+        def attempt():
+            journal.step_start(Step.SELECT_IMAGES)
+            journal.step_start(Step.PLACE_WINDOW)
+            journal.step_end(Step.PLACE_WINDOW, True)
+            journal.step_end(Step.SELECT_IMAGES, False, FailedBeforePublish)
+            raise FailedBeforePublish()
+        result = self.run_retry(attempt)
+        self.assertEqual(result.attempts[0]["step"], Step.SELECT_IMAGES)
+
     def test_first_failure_second_success(self):
         attempt = Mock(side_effect=[FailedBeforePublish(), {"published": False}])
         result = self.run_retry(attempt)
@@ -124,8 +136,10 @@ class RetryTests(unittest.TestCase):
         self.cleanup.assert_not_called()
 
     def test_error_step_then_journal_step(self):
-        self.journal.step_start(Step.SELECT_IMAGES)
-        result = self.run_retry(Mock(side_effect=TagNotFound()))
+        def attempt():
+            self.journal.step_start(Step.SELECT_IMAGES)
+            raise TagNotFound()
+        result = self.run_retry(attempt)
         self.assertEqual(result.attempts[0]["step"], Step.SELECT_IMAGES)
         error = TagNotFound()
         error.step = Step.SET_VISIBILITY
