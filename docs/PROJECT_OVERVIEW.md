@@ -26,7 +26,7 @@
 
 - `Ansatz7/moments-studio` 工作树当前聚焦图文制作工作台。
 - `Ansatz7/linux-executor` 工作树当前聚焦朋友圈 Linux 执行能力及发布台衔接。
-- 智能客服的后续任务和工作树归属另行确定。
+- `Ansatz7/chatbot-service` 工作树当前负责智能客服的微信试点，已建立接手入口；具体阶段目标与实现范围待确认。它从 `origin/main` 独立创建，不默认包含尚未合入主分支的 Linux 执行代码。
 - 模块可以在独立工作树并行开发；共享接口或资源的变更须明确影响范围与依赖。
 - 工作树共享 Git 仓库历史，但文件修改和分支提交不会自动同步。公共文档也须明确同步到各开发分支。
 - 本机是开发机，不是最终部署机。surface 是计划中的长期 Linux 部署机。开发、验收和部署是不同状态，不得相互替代。
@@ -38,6 +38,7 @@
 - [项目总览：雅思私域运营工作台](https://github.com/Ansatz7/wechat-automation-workbench/issues/1)
 - [模块入口：宣传内容制作｜图文与朋友圈宣传试点](https://github.com/Ansatz7/wechat-automation-workbench/issues/2)
 - [模块入口：内容发布管理与执行｜Linux 微信朋友圈试点](https://github.com/Ansatz7/wechat-automation-workbench/issues/3)
+- [模块入口：智能客服｜微信咨询转化与售后试点](https://github.com/Ansatz7/wechat-automation-workbench/issues/4)
 
 每次接手先读取当前工作树的 `AGENTS.md` 和本文件，再按当前模块读取入口 issue 及评论、相关地图和最新验收记录。网络不可用时明确说明未核实远程状态，不把本地快照说成最新结论。现有会话不会自动重新加载修改过的指令，继续工作前须重新读取。
 
