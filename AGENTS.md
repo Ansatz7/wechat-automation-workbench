@@ -1,6 +1,22 @@
 # AGENTS.md
 
-词汇见 `CONTEXT.md`，重大决策见 `docs/adr/`，当前状态与下一步见 `docs/HANDOFF.md`。
+接手先读 `docs/PROJECT_OVERVIEW.md`，再读取其中的项目总览及「内容发布管理与执行」模块入口 issue（含评论）。本工作树 `Ansatz7/linux-executor` 负责模块二的 Linux 微信朋友圈试点，不代表整个产品范围。
+
+词汇见 `CONTEXT.md`，重大决策见 `docs/adr/`。旧决策保留在 `docs/wayfinder/`；`docs/HANDOFF.md` 可能滞后，当前状态须核对模块入口、代码及最新验收记录。
+
+## Agent skills
+
+### Issue tracker
+
+全项目使用 GitHub Issues；操作、领取和旧规划衔接规则见 `docs/agents/issue-tracker.md`。网络不可用时说明远程状态尚未核实。
+
+### Triage labels
+
+默认五类标签见 `docs/agents/triage-labels.md`。
+
+### Domain docs
+
+采用单一领域文档结构，读取规则见 `docs/agents/domain.md`。
 
 ## 主线
 
