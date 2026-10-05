@@ -1,19 +1,18 @@
 # Linux 朋友圈执行层：专属规则
 
-适用范围：`replica/linux_exec/`、`replica/post_moments_linux.py`，以及任何操作 Linux 微信的工作。这些规则来自 `Ansatz7/linux-executor` 分支的 `AGENTS.md`，合入 `main` 时抽出，使 `main` 的 `AGENTS.md` 保持各模块通用。该分支继续保留同样的规则；规则变更时两处须同步，并在提交里说明。
+适用范围：`replica/linux_exec/`、`replica/post_moments_linux.py`，以及任何操作 Linux 微信的工作。这些规则来自 `Ansatz7/linux-executor` 分支的 `AGENTS.md`，合入 `main` 时抽出，使 `main` 的 `AGENTS.md` 保持各模块通用。该分支继续保留自己的 `AGENTS.md`；其中的红线条款与本文件须保持一致，变更时两处同步并在提交里说明。本文件的"主线"状态表、"执行层契约"里的支持范围说明和测试数是合入时按实际代码更新的，分支里的旧文字可能滞后，以本文件和代码为准。
 
 接手本模块先读 `docs/PROJECT_OVERVIEW.md` 和[模块入口 issue #3](https://github.com/Ansatz7/wechat-automation-workbench/issues/3)。词汇见 `CONTEXT.md`，重大决策见 `docs/adr/`，旧决策保留在 `docs/wayfinder/`，真实微信验收记录见 `docs/wayfinder/build/stage-log.md`。`docs/HANDOFF.md` 可能滞后，当前状态须核对模块入口、代码及最新验收记录。
 
 ## 主线
 
-写 Linux 执行层，让发布台把帖子发到 Linux 微信（先朋友圈，回复其后）。
-发布台（`replica/moments_panel/`、`replica/message_panel/`）和素材库（`moments_library/`）保持原样复用。
+Linux 执行层让发布台把帖子发到 Linux 微信（先朋友圈，回复其后）。发布台的界面（`replica/moments_panel/`、`replica/message_panel/`）和素材库（`moments_library/`）保持复用；发布台后端已按 Linux 适配，见下。
 
-| 要写 | 位置（新文件，首个文件落地时确认） |
-| --- | --- |
-| 朋友圈执行入口，契约同 `post_moments.py` | `replica/post_moments_linux.py` |
-| 驱动接口、cua-driver 实现、假驱动 | `replica/linux_exec/` |
-| 回复执行入口，契约同 `send_message.py` | 朋友圈跑通后再设计 |
+| 模块 | 位置 | 状态 |
+| --- | --- | --- |
+| 朋友圈执行入口，契约同 `post_moments.py` | `replica/post_moments_linux.py` | 已实现；真实微信阶段 1–4 已验收（见 `docs/wayfinder/build/stage-log.md`） |
+| 驱动接口、cua-driver 实现、假驱动 | `replica/linux_exec/` | 已实现 |
+| 回复执行入口，契约同 `send_message.py` | 待设计 | 未开始；等客服模块（issue #4）定范围后再设计 |
 
 - 执行层工作树（`Ansatz7/linux-executor`）只面向 Linux，不再考虑 Windows 兼容：发布台后端直接用 `post_moments_linux.py`（`moments_panel/server.py` 的 `POST_SCRIPT`），按 Linux 的实际情况改发布台（如用 `/proc` 判断微信是否运行）。
 - Windows 执行层（`post_moments.py`、`send_message.py`、`wechat_desktop_lock.py`、`message_panel/driver.py`）保持原样，移植时以它为行为规范。`validate_text` 是跨平台的，替换驱动时保留。
@@ -25,6 +24,7 @@ Windows 遗留（`upstream/`、`verification/` 除测试图外、`replica/wechat
 ## 执行层契约
 
 - 参数：`--text-file`、`--media`（1–9 张）、`--visibility`（public/private/include/exclude）、`--target`（`friend:名` 或 `tag:名`，可重复）、`--require-empty-editor`、`--publish`。不带 `--publish` 即预览。
+- **参数能解析不等于已实现**，`linux_exec/cli.py` 当前的实际支持范围：可见范围只有 `public`、`private`，以及 `exclude` 加**恰好一个** `tag:` 目标（里程碑 2，不给谁看）。`include`、`exclude` 带好友或多个目标、`public`/`private` 带 `--target`，一律以退出码 2 拒绝且不碰微信。图片只认 png / jpg / jpeg / bmp。
 - 输出：最后一行 JSON，含 `published`、`text_matches`、`image_count_matches`、`visibility_matches`；发布台要四项全真才算成功。
 - 失败：非零退出码，错误详情写在 stderr 最后一行。发布台超时 180 秒。
 - 业务流程只通过驱动接口动作（找控件、点击、写文字、读文字、搬窗口、列窗口）操作微信，用假驱动做单元测试。
@@ -44,7 +44,7 @@ Windows 遗留（`upstream/`、`verification/` 除测试图外、`replica/wechat
 
 ```bash
 cd replica
-python3 -m unittest discover -s moments_panel/tests    # 10 个，Linux 实测通过
+python3 -m unittest discover -s moments_panel/tests    # 12 个，Linux 实测通过
 python3 -m unittest discover -s message_panel/tests    # 13 个，Linux 实测通过
 python3 -m unittest discover -s linux_exec/tests       # Linux 执行层，假驱动，不碰微信
 python -m moments_panel.server --no-browser            # 127.0.0.1:17865
