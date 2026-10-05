@@ -1,8 +1,24 @@
 # AGENTS.md
 
-词汇见 `CONTEXT.md`，重大决策见 `docs/adr/`，当前状态与下一步见 `docs/HANDOFF.md`。
+接手先读 `docs/PROJECT_OVERVIEW.md`，再读取其中的项目总览及「宣传内容制作」模块入口 issue（含评论）。本工作树 `Ansatz7/moments-studio` 负责模块一的图文试点；不操作真实微信。下面的 Linux 执行层说明是继承的协作背景，不是本工作树的开发主线。
 
-## 主线
+词汇见 `CONTEXT.md`，重大决策见 `docs/adr/`。`docs/HANDOFF.md` 是旧执行层交接，当前状态须核对模块入口、代码及最新验收记录。
+
+## Agent skills
+
+### Issue tracker
+
+全项目使用 GitHub Issues；操作、领取和旧规划衔接规则见 `docs/agents/issue-tracker.md`。网络不可用时说明远程状态尚未核实。
+
+### Triage labels
+
+默认五类标签见 `docs/agents/triage-labels.md`。
+
+### Domain docs
+
+采用单一领域文档结构，读取规则见 `docs/agents/domain.md`。
+
+## Linux 执行层协作背景
 
 写 Linux 执行层，让发布台把帖子发到 Linux 微信（先朋友圈，回复其后）。
 发布台（`replica/moments_panel/`、`replica/message_panel/`）和素材库（`moments_library/`）保持原样复用。
