@@ -23,3 +23,7 @@
 ### Domain docs
 
 采用单一领域文档结构；探索代码前按 `docs/agents/domain.md` 读取词汇表和相关 ADR。
+
+## Linux 微信朋友圈执行层
+
+`replica/linux_exec/` 与 `replica/post_moments_linux.py` 是模块二的 Linux 执行层，已合入本分支。动手前读 `docs/LINUX_EXECUTOR_RULES.md`（红线、执行层契约、命令、部署规则）和 `docs/LINUX_WECHAT_UI.md`（微信界面的已验证经验）。真实微信、发表测试、定时和部署的授权规则以前者为准。
