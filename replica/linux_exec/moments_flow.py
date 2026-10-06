@@ -80,6 +80,27 @@ def _ensure_height(driver, journal, window):
         return replace(window, bounds=bounds)
 
 
+def _ensure_in_front(driver, window):
+    """更靠前的同进程窗口（常是主窗口）压在朋友圈窗口上时先提窗一次。
+
+    cua-driver 不检测同一应用内部的遮挡：被压住的顶栏相机按钮点了没有任何反应，也不报
+    target_occluded，流程只会在选图时等到超时（surface 实测）。窗口信息自带层序，越大越靠前，
+    所以不等驱动报错，相交且有更靠前的窗口就先提。
+    """
+    windows = driver.list_windows()
+    current = next((w for w in windows if w.window_id == window.window_id), None)
+    if current is None:
+        return window
+    covered = any(w.pid == current.pid and w.window_id != current.window_id and w.is_on_screen
+                  and (w.z_index or 0) > (current.z_index or 0)
+                  and windows_intersect(w.bounds, current.bounds)
+                  for w in windows)
+    if not covered:
+        return window
+    driver.raise_window(current)
+    return next((w for w in driver.list_windows() if w.window_id == window.window_id), window)
+
+
 def _editor(driver, window):
     # 标签选择后名称改变，因此可见范围行只按角色和深度找。
     return all(driver.find_all(window, selector) for selector in EDITOR)
@@ -154,6 +175,7 @@ def run_attempt(driver, clock, journal, args, started_at) -> dict:
             window = wait_until(lambda: _window(driver, main.pid, "朋友圈"), 8, clock)
             window = _place(driver, journal, main, window)
         window = _ensure_height(driver, journal, window)
+        window = _ensure_in_front(driver, window)
 
     with _step(journal, Step.CHECK_EDITOR):
         if _editor(driver, window):

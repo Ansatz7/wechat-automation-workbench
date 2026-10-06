@@ -172,6 +172,7 @@ class VisibilityTests(unittest.TestCase):
 
     def test_window_title_and_size_not_id(self):
         self.driver.open_screen("confirm")  # 同标题，尺寸不同，不应误认。
+        self.driver.raise_window(self.window)  # 否则它压在朋友圈窗口上，点击会悄悄无效（实测的坑）
         self.run_visibility()
         self.run_visibility("private", None)
         self.run_visibility()

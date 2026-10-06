@@ -16,7 +16,7 @@ from dataclasses import replace
 import re
 
 from .driver import (ActionRejected, AmbiguousElement, DriverUnavailable,
-                     ElementNotFound, Occluded, Rect, WindowInfo)
+                     ElementNotFound, Occluded, Rect, WindowInfo, windows_intersect)
 from . import fake_screens
 
 
@@ -26,7 +26,7 @@ class FakeDriver:
         self.pitfalls = dict.fromkeys(("session_expired", "duplicate_publish",
                                      "far_dialog", "frame_offset", "basename_readback",
                                      "dynamic_ids", "delayed_changes", "thumbnails_hidden",
-                                     "clip_row"), True)
+                                     "clip_row", "same_app_overlap_swallows_clicks"), True)
         if set(pitfalls) - self.pitfalls.keys():
             raise ValueError("假驱动开关无效")
         self.pitfalls.update(pitfalls)
@@ -206,6 +206,13 @@ class FakeDriver:
             return None
         return matches[0]
 
+    def _covered(self, window, element):
+        area = element.frame or self._windows[window.window_id].bounds
+        return any(other.pid == window.pid and other.window_id != window.window_id
+                   and other.z_index > self._windows[window.window_id].z_index
+                   and windows_intersect(other.bounds, area)
+                   for other in self._windows.values())
+
     def list_windows(self):
         self._before("list_windows")
         return list(self._windows.values())
@@ -225,6 +232,8 @@ class FakeDriver:
             raise ActionRejected(window=window, selector=selector)
         if any(self._matches(element, s) for s in self._no_effect):
             return None
+        if self.pitfalls["same_app_overlap_swallows_clicks"] and self._covered(window, element):
+            return None  # 实测（surface）：同一应用的更靠前窗口盖住控件，驱动不报遮挡，点击悄悄无效
         screen = self._screens[window.window_id]
         name = element.name
         if screen == "main" and name == "朋友圈":

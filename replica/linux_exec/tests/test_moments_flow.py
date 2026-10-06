@@ -364,6 +364,22 @@ class MomentsFlowTests(unittest.TestCase):
         self.assertFalse(self.run_flow()["published"])
         self.assertEqual(sum(c[0] == "raise_window" for c in self.driver.calls), 1)
 
+    def test_main_window_over_moments_window_is_handled_before_first_click(self):
+        # surface 实测：主窗口压在朋友圈窗口上，驱动不报遮挡，点顶栏相机悄悄无效，流程在选图超时。
+        main = next(w for w in self.driver.list_windows() if w.title == "微信")
+        self.driver.open_screen("moments")
+        self.driver.raise_window(main)
+        before = len(self.driver.calls)  # 不算上面搭场景的那次提窗
+        self.assertEqual(self.run_flow(), dict(published=False, text_matches=True,
+                                              image_count_matches=True, visibility_matches=True))
+        calls = [c[0] if c[0] != "click" else ("click", c[2]) for c in self.driver.calls[before:]]
+        self.assertEqual(calls.count("raise_window"), 1)
+        self.assertLess(calls.index("raise_window"), calls.index(("click", flow.TOOLBAR)))
+
+    def test_no_raise_when_moments_window_is_already_in_front(self):
+        self.run_flow()
+        self.assertFalse(any(c[0] == "raise_window" for c in self.driver.calls))
+
     def test_placement_accepts_titlebar_offset(self):
         self.run_flow()
         frames = [c for c in self.driver.calls if c[0] == "set_window_frame"]

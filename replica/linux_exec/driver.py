@@ -185,11 +185,20 @@ def windows_intersect(a: Rect, b: Rect) -> bool:
             and a.y < b.y + b.h and b.y < a.y + a.h)
 
 
+# 同一个弹窗在不同机器上大小可以差 1 像素（实测确认窗 330×199 与 330×198），不能按精确值认。
+SIZE_TOLERANCE = 2
+
+
+def size_matches(window: WindowInfo, size: tuple[int, int]) -> bool:
+    return (abs(window.bounds.w - size[0]) <= SIZE_TOLERANCE
+            and abs(window.bounds.h - size[1]) <= SIZE_TOLERANCE)
+
+
 def find_windows(driver: Driver, title: str | None = None,
                  app_name: str | None = None,
                  size: tuple[int, int] | None = None) -> list[WindowInfo]:
-    """按精确标题、应用名、大小筛选；屏幕可见性和进程由流程决定。"""
+    """按精确标题、应用名、大小（容差 SIZE_TOLERANCE）筛选；屏幕可见性和进程由流程决定。"""
     return [w for w in driver.list_windows()
             if (title is None or w.title == title)
             and (app_name is None or w.app_name == app_name)
-            and (size is None or (w.bounds.w, w.bounds.h) == size)]
+            and (size is None or size_matches(w, size))]
