@@ -66,3 +66,12 @@ python tools/build_panel_import.py                     # 生成未排期草稿�
 ## 部署（surface）
 
 surface 上的仓库保持干净：运行时数据只写进被忽略的 `data/` 目录，代码改动都经 git。部署是 surface 上的 agent 在干净仓库里 `git pull --ff-only` 后重启服务。
+
+### 登录桌面后自动拉起 cua-driver 和微信
+
+`tools/surface/wechat-session-start.sh`：surface 桌面登录后（XFCE 自启动，延迟 10 秒）启动 cua-driver 守护进程，再用 `launch_app` 拉起微信。可重复执行：守护进程或微信已在运行就不动，**绝不关闭或重启已在运行的微信**；微信不是由 cua-driver 拉起时只写警告日志。
+
+- `--dry-run` 只说明会做什么；`install` / `uninstall` 写入或删除 `~/.config/autostart/wechat-surface-session.desktop`（在仓库之外，不弄脏部署目录）。
+- 日志在 `~/.cache/cua-driver/autostart.log`；守护进程与 `launch_app` 的输出在同目录 `serve.log`。
+- **只能在装有微信、且准备让它在线的那台机器上运行**：同一个小号在两处同时登录会互相挤下线。不要在开发机上运行真正的执行（`--dry-run` 无副作用）。
+- 不处理登录：重启后若需要扫码或在手机上确认，由人完成；这里只负责把进程拉起来。
