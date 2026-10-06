@@ -5,6 +5,7 @@ __pycache__/
 *.egg-info/
 .pytest_cache/
 build/
+!docs/wayfinder/build/
 dist/
 node_modules/
 .env
@@ -16,6 +17,7 @@ node_modules/
 *.db-wal
 *.db-shm
 .wechat-desktop.lock
+replica/linux_exec/data/
 replica/moments_panel/data/
 replica/message_panel/data/
 moments_library/导出/*
