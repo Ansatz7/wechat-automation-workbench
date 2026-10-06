@@ -4,7 +4,7 @@ from contextvars import ContextVar
 from dataclasses import dataclass
 import json
 
-from .driver import DriverError, DriverTimeout, Occluded, Selector
+from .driver import DriverError, DriverTimeout, Occluded, Selector, size_matches
 from .report import (ExitCode, FailedBeforePublish, StartStateError, Step,
                      UncertainAfterPublish, UsageError, classify)
 
@@ -128,7 +128,7 @@ def cleanup_own_windows(driver, clock) -> str:
 
     def one(title, size=None):
         matches = [w for w in windows() if w.title == title
-                   and (size is None or (w.bounds.w, w.bounds.h) == size)]
+                   and (size is None or size_matches(w, size))]
         if len(matches) > 1:
             raise DriverTimeout()
         return matches[0] if matches else None

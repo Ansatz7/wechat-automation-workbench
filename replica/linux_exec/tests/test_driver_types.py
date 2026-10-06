@@ -88,6 +88,11 @@ class DriverTypesTests(unittest.TestCase):
         self.assertEqual(find_windows(Stub()), windows)
         self.assertEqual(find_windows(Stub(), title="假窗口", app_name="fake", size=(10, 10)), windows[:1])
         self.assertEqual(find_windows(Stub(), size=(99, 99)), [])
+        # 同一个弹窗在不同机器上大小可以差 1 像素（实测确认窗 330×199 与 330×198），容差 2。
+        self.assertEqual(find_windows(Stub(), size=(11, 9)), windows[:1])
+        self.assertEqual(find_windows(Stub(), size=(12, 8)), windows[:1])
+        self.assertEqual(find_windows(Stub(), size=(13, 10)), [])
+        self.assertEqual(find_windows(Stub(), size=(10, 7)), [])
 
 
 if __name__ == "__main__":

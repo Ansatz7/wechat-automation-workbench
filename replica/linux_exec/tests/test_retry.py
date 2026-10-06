@@ -1,5 +1,6 @@
 """重试与清理只使用假驱动、假时钟和虚构界面。"""
 
+from dataclasses import replace
 import json
 from pathlib import Path
 import tempfile
@@ -216,6 +217,16 @@ class CleanupTests(unittest.TestCase):
         self.assertEqual(cleanup_own_windows(self.driver, self.clock), "ok")
         self.assertFalse(self.driver.editor_open)
         self.assertEqual(len([c for c in self.driver.calls if c[0] == "click"]), 1)
+
+    def test_confirmation_one_pixel_smaller_is_still_cleaned(self):
+        # surface 实测：确认窗是 330×198，开发机上是 330×199；写死大小会留下确认窗，清理失败。
+        self.driver.open_screen("editor")
+        confirm = self.driver.open_screen("confirm")
+        bounds = replace(confirm.bounds, h=confirm.bounds.h - 1)
+        self.driver._windows[confirm.window_id] = replace(confirm, bounds=bounds)
+        self.assertEqual(cleanup_own_windows(self.driver, self.clock), "ok")
+        self.assertFalse(self.driver.editor_open)
+        self.assertEqual([w.title for w in self.driver.list_windows()], ["微信", "朋友圈"])
 
     def test_occluded_action_raises_once_and_retries(self):
         window = self.driver.open_screen("editor")

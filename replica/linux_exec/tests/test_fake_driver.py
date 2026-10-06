@@ -243,6 +243,7 @@ class TestFakeDriver(unittest.TestCase):
         self.fake.list_windows()
         self.assertFalse(self.fake.editor_open)
         self.assertEqual(self.fake.published_count, 1)
+        self.fake.remove_window(moments)  # 真实环境里只有一个朋友圈窗口；留着旧的会压住新开的那个
         moments = self.editor()
         self.fake.editor_stays_open_after_publish(0.5)
         self.fake.click(moments, Selector(name="发表", depth=8))
