@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from linux_exec.cua_driver import CuaDriver
+from linux_exec.cua_driver import CuaDriver, MAX_READ_DEPTH
 from linux_exec.driver import (ActionRejected, AmbiguousElement, DriverTimeout,
                                DriverUnavailable, Element, ElementNotFound,
                                FakeClock, Occluded, Rect, Selector, WindowInfo)
@@ -104,6 +104,26 @@ class CuaDriverTests(unittest.TestCase):
         self.assertEqual(elements[0].name, '搜索')
         self.assertFalse(hasattr(elements[0], 'element_token'))
         self.assertNotIn(CANARY, repr(vars(self.driver)))
+
+    def test_tree_read_is_depth_limited(self):
+        # 读树越深越慢，且 15 层以后读不到新元素（surface 实测 0.26 秒对 0.67 秒）。
+        self.prepare([call('get_window_state', state())])
+        self.driver.find_all(WINDOW, Selector())
+        args = self.calls()[0]['args']
+        self.assertEqual(args['max_depth'], MAX_READ_DEPTH)
+        self.assertFalse(args['include_screenshot'])
+
+    def test_read_depth_covers_every_selector_in_the_flow(self):
+        # 选择器比读取深度更深，就会读不到控件，流程只会报“找不到”。新增更深的选择器时先改这里的常量。
+        import re
+        package = Path(__file__).resolve().parent.parent
+        deepest = 0
+        for name in ('moments_flow.py', 'visibility.py', 'retry.py'):
+            text = (package / name).read_text(encoding='utf-8')
+            for match in re.finditer(r'depth\s*=\s*(?:\((\d+)\s*,\s*(\d+)\)|(\d+))', text):
+                deepest = max(deepest, *(int(g) for g in match.groups() if g))
+        self.assertGreaterEqual(deepest, 13)  # 正则确实扫到了东西，不是空转
+        self.assertGreater(MAX_READ_DEPTH, deepest)
 
     def test_selectors_and_find_zero(self):
         for selector, count in [(Selector(role='text', name='搜', name_match='prefix',

@@ -14,6 +14,12 @@ from .driver import (ActionRejected, AmbiguousElement, DriverError, DriverTimeou
                      WindowInfo)
 
 
+# 读控件树时让 cua-driver 最多往下走几层。实测（surface，朋友圈窗口）：耗时随深度涨，
+# 14 层 0.26 秒，40 层 0.67 秒；15 层以后读到的元素数不再增加，多出的时间都花在丢掉的装饰层上。
+# 必须大于所有选择器用到的最大深度（现为 13，由 test_cua_driver 里的测试守住）。
+MAX_READ_DEPTH = 14
+
+
 def _rect(data):
     try:
         return Rect(int(data['x']), int(data['y']),
@@ -151,7 +157,7 @@ class CuaDriver:
     def _state(self, window, screenshot=False):
         return self._call('get_window_state', {
             **self._window_args(window), 'include_screenshot': screenshot,
-            'max_depth': 40, 'max_elements': 3000})
+            'max_depth': MAX_READ_DEPTH, 'max_elements': 3000})
 
     def _atspi(self, method, *args):
         if self.atspi is None:
